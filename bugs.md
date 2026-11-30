@@ -40,3 +40,8 @@ Items marked *found in testing* were found while testing other work, not reporte
   - [x] Mac
   - [x] Linux
   - [x] Windows
+- [x] 2026-11-30 (Mac, Linux, Windows): **`scripts/check.sh` could pass without testing anything.** *Found in testing*: it said a machine passed "(0 checks)" when no app check ran there. It now fails and says so. #PR
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-11-30: **There was no `CLAUDE.md`**, so every session had to work out the layout and the test commands again. *Found in testing*. #PR
