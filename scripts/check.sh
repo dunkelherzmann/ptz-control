@@ -114,8 +114,11 @@ fi
 for machine in $MACHINES; do
     code="$(cat "$LOGS/$machine.status" 2>/dev/null || echo none)"
     oks="$(grep -c '^ok ' "$LOGS/$machine.log" 2>/dev/null)"
-    if [ "$code" = 0 ]; then
-        echo "$machine: passed (${oks:-0} checks) at $COMMIT"
+    if [ "$code" = 0 ] && [ "${oks:-0}" -eq 0 ]; then
+        failed=1
+        echo "$machine: FAILED (no check ran) at $COMMIT; see .build/check/$machine.log"
+    elif [ "$code" = 0 ]; then
+        echo "$machine: passed ($oks checks) at $COMMIT"
     else
         failed=1
         echo "$machine: FAILED (exit $code) at $COMMIT; see .build/check/$machine.log"
