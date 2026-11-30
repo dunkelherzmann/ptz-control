@@ -46,6 +46,18 @@ if (Test-Path "$obj\vault-smoke.exe") {
 
 # ---- 2. the app -----------------------------------------------------------------------------
 $exe = Join-Path $Root 'dist\PTZControl.exe'
+# It says the version the repository gives (counted as windows\scripts\build.ps1 does): in its file details, and as a
+# whole string in the program, the core's, which About and the log show.
+$Base = (Get-Content -Raw (Join-Path $Root 'VERSION')).Trim()
+$Patch = 0
+$since = $null
+try { $since = git -C $Root log -1 --format=%H -- VERSION 2>$null } catch { }
+if ($since) { $Patch = [int](git -C $Root rev-list --count "$since..HEAD") }
+$Version = "$Base.$Patch"
+$details = (Get-Item $exe).VersionInfo
+Check "the file details say version $Version" ($details.ProductVersion -eq $Version -and $details.FileVersion -eq $Version)
+$bytes = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($exe))
+Check "the program carries version $Version" ($bytes.Contains([char]0 + $Version + [char]0))
 $Port = 18082
 $KeyName = 'Software\PTZControl.Test'
 $mockLog = Join-Path $Work 'mock.log'

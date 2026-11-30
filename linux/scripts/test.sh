@@ -69,6 +69,14 @@ FAIL=0
 check() {  # description, condition result
     if [ "$2" = 0 ]; then printf 'ok   %s\n' "$1"; else printf 'FAIL %s\n' "$1"; FAIL=1; fi
 }
+
+# The build says the version the repository gives (About and the log show the core's, a whole string in the program).
+# An installed copy may be of another commit.
+if [ -n "${PTZ_TEST_BUILD:-}" ]; then
+    VERSION="$(sh "$ROOT/scripts/version.sh")"
+    check "the program carries version $VERSION" "$(python3 -c 'import sys; sys.exit(("\0" + sys.argv[1] + "\0").encode() not in open(sys.argv[2], "rb").read())' \
+        "$VERSION" "$PTZ_TEST_BUILD/files/bin/ptz-control" && echo 0 || echo 1)"
+fi
 moves() { grep -c '^mock: onvif AbsoluteMove' "$WORK/mock.log" || true; }
 
 # Run 1: typed login, Save login ticked; connect, move, return to the start.

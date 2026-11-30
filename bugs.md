@@ -36,3 +36,7 @@ Items marked *found in testing* were found while testing other work, not reporte
   - [ ] Windows
 - [ ] 2026-11-28 (Mac): **Two core tests fail at random on the Mac CI runner.** *Found in testing* (PR #22's macOS check failed twice on a docs-only change, then passed): the video frame count and the "point at the centre" check are timing-sensitive.
   - [ ] Mac
+- [x] 2026-11-30 (Mac, Linux, Windows): **No test checked the version the app shows**, so a wrong one could ship unseen. *Found in testing* (`directive.py facts`); the version itself was right. `tests/version-smoke.cpp` and each system's `test` script now compare it with the one the repository gives. #24
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
