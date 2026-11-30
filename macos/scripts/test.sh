@@ -35,6 +35,13 @@ check() {  # description, condition result
 }
 moves() { grep -c '^mock: onvif AbsoluteMove' "$WORK/mock.log" || true; }
 
+# The built app says the version the repository gives: About reads Info.plist, the log the core's own, a whole string
+# in the program.
+VERSION="$(sh "$ROOT/scripts/version.sh")"
+check "About shows $VERSION" "$([ "$(defaults read "$APP/Contents/Info.plist" CFBundleShortVersionString)" = "$VERSION" ] && echo 0 || echo 1)"
+check "the program carries $VERSION" "$(python3 -c 'import sys; sys.exit(("\0" + sys.argv[1] + "\0").encode() not in open(sys.argv[2], "rb").read())' \
+    "$VERSION" "$APP/Contents/MacOS/$(basename "$BIN")" && echo 0 || echo 1)"
+
 VAULT="$WORK/logins.vault"
 printf 'PTZ Control logins 1\nplain\n' >"$VAULT"
 chmod 600 "$VAULT"
