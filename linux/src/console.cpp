@@ -1,5 +1,5 @@
 // The console window: link configuration, live instruments, target entry and
-// the event buffer. Logic mirrors the macOS and Windows consoles.
+// the log. Logic mirrors the macOS and Windows consoles.
 #include "app.h"
 #include "instruments.h"
 
@@ -195,7 +195,7 @@ private:
     QColor color_;
 };
 
-// Current coordinates: the camera's own digits, or an em dash when unavailable.
+// Current position: the camera's own digits, or an em dash when unavailable.
 class Readouts : public QWidget {
 public:
     struct Item {
@@ -327,7 +327,7 @@ private:
         root->addWidget(footer_);
 
         // Sidebar.
-        auto *sidebar = new Panel("SECURE LINK CONFIGURATION");
+        auto *sidebar = new Panel("CONNECTION");
         sidebar->setFixedWidth(300);
         body->addWidget(sidebar);
         auto *side = new QVBoxLayout(sidebar);
@@ -352,7 +352,7 @@ private:
         side->addWidget(caption("ROUTE"));
         side->addLayout(segments(route_local_, route_ssh_));
         side->addSpacing(6);
-        side->addWidget(caption("CAMERA VENDOR"));
+        side->addWidget(caption("CAMERA TYPE"));
         side->addLayout(segments(vendor_onvif_, vendor_axis_));
         vendor_note_ = label("", "secondary");
         vendor_note_->setWordWrap(true);
@@ -504,7 +504,7 @@ private:
         for (MeterView *m : {meter_pan_, meter_tilt_, meter_zoom_}) meters->addWidget(m);
         instruments->addWidget(meters_panel);
         middle->addLayout(instruments, 1);
-        auto *readout_panel = new Panel("CURRENT COORDINATES");
+        auto *readout_panel = new Panel("CURRENT POSITION");
         readout_panel->setFixedWidth(230);
         readouts_ = new Readouts;
         (new QVBoxLayout(readout_panel))->addWidget(readouts_);
@@ -535,7 +535,7 @@ private:
         target->addWidget(label("Absolute targets, not increments. Leave a field blank (or x) to keep that axis.", "secondary"));
         right->addWidget(target_panel);
 
-        auto *log_panel = new Panel("EVENT BUFFER // SESSION");
+        auto *log_panel = new Panel("LOG // SESSION");
         log_panel->setFixedHeight(150);
         log_ = new QPlainTextEdit;
         log_->setReadOnly(true);
@@ -607,7 +607,7 @@ private:
         });
     }
 
-    // ---- event buffer ---------------------------------------------------------------
+    // ---- log ------------------------------------------------------------------------
 
     void log_line(const QString &line, bool warning = false) {
         QString text = QDateTime::currentDateTime().toString("HH:mm:ss") + "  " + line;
@@ -719,14 +719,14 @@ private:
         const Settings &s = settings_;
         title_->setText(connected && info_ ? s.camera_host + " · " + info_->name
                         : state_ == State::Connecting ? "Connecting to " + s.camera_host + "…"
-                                                      : "No camera link");
+                                                      : "Not connected");
         units_->setText(connected && info_ ? info_->units
-                                           : "Choose a route and vendor, enter the camera details, then Connect.");
+                                           : "Choose a route and camera type, enter the camera details, then Connect.");
         const Theme &t = g_theme;
         switch (state_) {
             case State::Idle: chip_->set("OFFLINE", t.secondary); break;
-            case State::Connecting: chip_->set("LINKING", t.dark && phosphor_ != Phosphor::System ? t.accent : t.start); break;
-            case State::Disconnecting: chip_->set("CLOSING", t.start); break;
+            case State::Connecting: chip_->set("CONNECTING", t.dark && phosphor_ != Phosphor::System ? t.accent : t.start); break;
+            case State::Disconnecting: chip_->set("DISCONNECTING", t.start); break;
             case State::Connected: {
                 bool ok = current_ && !current_->empty();
                 chip_->set(link_busy(link_) ? "REQUEST" : paused_ ? "READS PAUSED" : ok ? "POSITION OK" : "NO POSITION",
@@ -1038,9 +1038,9 @@ private:
                 last_read_ = QDateTime::currentMSecsSinceEpoch();
                 if (!starting_) {
                     starting_ = snapshot;
-                    log_line("Starting coordinates: " + describe(snapshot));
+                    log_line("Starting position: " + describe(snapshot));
                 }
-                if (current_ && !(snapshot == *current_)) log_line("Current coordinates: " + describe(snapshot));
+                if (current_ && !(snapshot == *current_)) log_line("Current position: " + describe(snapshot));
                 current_ = snapshot;
             } else {
                 if (result.link_lost) {
@@ -1263,7 +1263,7 @@ private:
     void return_to_start() {
         if (state_ != State::Connected) return;
         if (!starting_ || starting_->empty()) {
-            log_line("Starting coordinates unavailable; no return move sent", true);
+            log_line("Starting position unavailable; no return move sent", true);
             return;
         }
         const Snapshot s = *starting_;
@@ -1271,7 +1271,7 @@ private:
         if (!s.pan) missing << "pan";
         if (!s.tilt) missing << "tilt";
         if (!s.zoom) missing << "zoom";
-        log_line("Returning to starting coordinates" +
+        log_line("Returning to starting position" +
                  (missing.isEmpty() ? QString() : "; unavailable axes left unchanged: " + missing.join(", ")));
         Target t;
         if (s.pan) t.pan = s.pan->value;
@@ -1465,7 +1465,7 @@ private:
     void show_help() {
         QMessageBox::information(
             this, "Coordinate help",
-            "Targets are absolute positions, not increments. Units depend on the vendor:\n"
+            "Targets are absolute positions, not increments. Units depend on the camera type:\n"
             "• ONVIF: the camera's advertised absolute space (commonly pan/tilt −1…1, zoom 0…1; not degrees).\n"
             "• Axis: pan/tilt in degrees; zoom is an integer in the native range.\n\n"
             "Leave a target field blank (or type x) to keep that axis unchanged.\n"
@@ -1485,9 +1485,9 @@ private:
             "on each axis and back (a few seconds). Each zoom is measured once and remembered for that camera; at a zoom "
             "not yet measured, double-clicking the picture measures it first, then moves.\n"
             "Drag along a travel meter to aim that axis alone, double-click it to aim and move.\n\n"
-            "Starting coordinates are the first reading after connecting and stay fixed. "
+            "The starting position is the first reading after connecting and stays fixed. "
             "Return to Start (Ctrl+B) sends an absolute move there.\n"
-            "Current coordinates refresh every 2 seconds (read-only) unless paused (Ctrl+P).\n"
+            "The current position refreshes every 2 seconds (read-only) unless paused (Ctrl+P).\n"
             "Stop (Ctrl+.) sends a PTZ stop. Disconnecting never sends a stop.\n"
             "Web Interface (Ctrl+L) opens the camera's own page in your browser: HTTP first, HTTPS fallback. "
             "No credentials are sent.\n\n"
@@ -1579,7 +1579,7 @@ public:
         item(camera, "Disconnect", "Ctrl+Shift+K", connected, [this] { disconnect(); });
         camera->addSeparator();
         item(camera, "Move to Target", "Ctrl+Enter", connected, [this] { send_move(); });
-        item(camera, "Return to Starting Coordinates", "Ctrl+B", connected, [this] { return_to_start(); });
+        item(camera, "Return to Starting Position", "Ctrl+B", connected, [this] { return_to_start(); });
         item(camera, "Stop Motion", "Ctrl+.", connected, [this] { stop_motion(); });
         camera->addSeparator();
         item(camera, "Refresh Position", "Ctrl+R", connected, [this] { refresh_now(); });
@@ -1757,7 +1757,7 @@ private:
                                 .arg(css(t.warning), css(t.panel), mono));
         show_message(message_->text(), message_error_);
 
-        // Re-render the event buffer in the new colours; warnings keep theirs.
+        // Re-render the log in the new colours; warnings keep theirs.
         log_->clear();
         for (const auto &[text, warning] : log_lines_) append_log(text, warning);
         update_controls();

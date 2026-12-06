@@ -244,7 +244,7 @@ final class PositionPlaneView: NSView, Themed {
         if let picture {
             picture.draw(in: r, from: .zero, operation: .sourceOver, fraction: pictureStale ? 0.45 : 1)
         } else {
-            let title = !enabled ? "NO CAMERA LINK" : pictureNote == nil ? "TAKING A PICTURE…" : "NO PICTURE"
+            let title = !enabled ? "NOT CONNECTED" : pictureNote == nil ? "TAKING A PICTURE…" : "NO PICTURE"
             centred(title, r.midY + 2, mono(12, .semibold), theme.secondary)
             if enabled, let pictureNote {
                 let para = NSMutableParagraphStyle()

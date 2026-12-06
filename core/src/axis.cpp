@@ -62,7 +62,7 @@ public:
         load("tilt", result.tilt);
         load("zoom", result.zoom);
         if (!result.pan.available && !result.tilt.available && !result.zoom.available)
-            throw Error("Axis did not report its current coordinates");
+            throw Error("Axis did not report its current position");
         return result;
     }
 

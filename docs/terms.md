@@ -5,8 +5,8 @@ the apps that do the same job use, or the industry standard where they differ. N
 words the Mac window shows (`macos/Sources/PTZControl/`, the reference; Linux and Windows follow it) against those apps
 and against ONVIF and VAPIX, the two camera interfaces the app speaks. The app is English only.
 
-"Keep" means the word already matches, or no source has a better one. "Change" is proposed and waits for the
-Commander's approval in Herbert's name; nothing in the app changes in this PR. "Ask" is a question only he can settle.
+"Keep" means the word already matches, or no source has a better one. "Change" was approved by the Commander in
+Herbert's name on 2026-12-06 and is in the app.
 His own names stay: Main Menu, Keep on Top, and the words of his requests in `enhancements.md` (Login vaults, saved
 logins, Administrator Password, Name, the grid, the live view, the camera's picture).
 
@@ -33,9 +33,9 @@ a second, separate run.
 
 | Our word | Where | What the sources say | Verdict |
 |---|---|---|---|
-| Secure link configuration | the left panel's heading | PA a Register Camera screen under Settings; VM Input Settings, PTZ tab; OB a Settings dialog, Cameras tab; no source says link | ask: the heading comes from the original script (`legacy/ptz-control.sh`); the sources' word would be **Connection** (or Camera Settings) |
+| Secure link configuration | the left panel's heading | PA a Register Camera screen under Settings; VM Input Settings, PTZ tab; OB a Settings dialog, Cameras tab; no source says link | **change** (approved) to Connection: the heading came from Herbert's first draft (`legacy/ptz-control.sh`), and no source says link |
 | Route: Local, SSH Host | link panel | no source routes through SSH | keep |
-| Vendor: Bosch/Milesight, Axis | link panel | VM Device Type; PA Type; ON and VX are the interface names | ask: the choice is really the camera's interface (ONVIF or VAPIX), which the note under it already says; **Device Type** is vMix's word, one source only |
+| Vendor: Bosch/Milesight, Axis | link panel | VM Device Type; PA Type; ON and VX are the interface names | **change** (approved) to Camera type: PA and VM both say type; the note under it keeps naming the interface (ONVIF or VAPIX) |
 | Address, HTTP port, HTTPS port, Username, Password | camera fields | PA IP Address, Port No, Login, Password; VM Web Address or IP Address | keep: Address also takes a host name |
 | Profile | Advanced | ON ProfileToken, Media Profile | keep |
 | Timeout (s), Key file, Port | Advanced, SSH fields | ON Timeout; OpenSSH calls the key file an identity file, in its options only | keep |
@@ -46,12 +46,12 @@ a second, separate run.
 
 | Our word | Where | What the sources say | Verdict |
 |---|---|---|---|
-| LINKING, CLOSING | status chip | PA Now Connecting; the app's own status line says Connecting… and Disconnecting… | **change** to CONNECTING and DISCONNECTING |
-| No camera link, NO CAMERA LINK | header, picture plate | the app's own Not connected; no source says camera link | **change** to Not connected and NOT CONNECTED |
+| LINKING, CLOSING | status chip | PA Now Connecting; the app's own status line says Connecting… and Disconnecting… | **change** (approved) to CONNECTING and DISCONNECTING |
+| No camera link, NO CAMERA LINK | header, picture plate | the app's own Not connected; no source says camera link | **change** (approved) to Not connected and NOT CONNECTED |
 | OFFLINE | status chip | no source | keep |
 | REQUEST, READS PAUSED, POSITION OK, NO POSITION | status chip | ON GetStatus, Position; no source has these states | keep |
-| Current coordinates | readout panel, log ("Current coordinates: …") | ON GetStatus reports the Position, "the absolute position of the PTZ unit", and the moves speak of the current position; VX current position; ON and VX say coordinates only for the values sent and the coordinate systems; no source names the readout coordinates | **change** to Current position |
-| Starting coordinates, Return to Starting Coordinates, Return to Start | under the readout, Camera menu, button, log | ON and VX Home, AX Home, MI Home: a position stored in the camera, which this is not; with Current position, the start is the **Starting position** | **change** to Starting position and Return to Starting Position; the button stays Return to Start. Not Home: Home is the camera's own stored position, and the app never sets or uses it |
+| Current coordinates | readout panel, log ("Current coordinates: …") | ON GetStatus reports the Position, "the absolute position of the PTZ unit", and the moves speak of the current position; VX current position; ON and VX say coordinates only for the values sent and the coordinate systems; no source names the readout coordinates | **change** (approved) to Current position |
+| Starting coordinates, Return to Starting Coordinates, Return to Start | under the readout, Camera menu, button, log | ON and VX Home, AX Home, MI Home: a position stored in the camera, which this is not; with Current position, the start is the **Starting position** | **change** (approved) to Starting position and Return to Starting Position; the button stays Return to Start. Not Home: Home is the camera's own stored position, and the app never sets or uses it |
 | PAN, TILT, ZOOM | readout, meters, plates | ON Pan/Tilt and Zoom | keep |
 | MOTION, MOVING | readout, picture plate | ON MoveStatus: moving, idle or unknown | keep |
 | axis travel meters | spec only, not shown | ON PanTiltLimits, ZoomLimits | keep (not a window word) |
@@ -81,18 +81,18 @@ a second, separate run.
 
 | Our word | Where | What the sources say | Verdict |
 |---|---|---|---|
-| Event buffer // session | the log pane's caption | no source read names a log pane | ask: from the original script; **Log** (or Event log) is the plain word, but no source read says so |
+| Event buffer // session | the log pane's caption | no source read names a log pane | **change** (approved) to Log: from Herbert's first draft, and no source uses event buffer |
 | Phosphor: System, Green, Amber, Blue Phosphor, Mono | View menu | no source | keep |
 | Login, Type a login, Save login, Manage Logins…, Unlock Saved Logins…, Lock, Store as Plain Text… | login menus, Manage Logins | PA Login, Password | keep |
 | About, Hide, Hide Others, Show All, Quit, Undo, Redo, Cut, Copy, Paste, Select All, Minimize, Zoom, Close | ☰ menus | macOS standard menus | keep |
 
-## Proposed changes, together
+## Changes, as approved
 
 1. LINKING → CONNECTING; CLOSING → DISCONNECTING (status chip).
 2. No camera link → Not connected; NO CAMERA LINK → NOT CONNECTED.
-3. Current coordinates → Current position (panel and log).
-4. Starting coordinates → Starting position; Return to Starting Coordinates → Return to Starting Position (button
-   stays Return to Start).
-
-Questions: 5. the panel heading Secure link configuration → Connection? 6. Vendor → Device Type? 7. Event buffer →
-Log?
+3. Current coordinates → Current position (panel, log and help).
+4. Starting coordinates → Starting position; Return to Starting Coordinates → Return to Starting Position (the button
+   stays Return to Start; the camera's Home is untouched).
+5. Secure link configuration → Connection (panel heading).
+6. Vendor → Camera type (the choice's caption, the header hint and the help).
+7. Event buffer → Log (the log pane's caption).

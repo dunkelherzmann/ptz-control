@@ -37,16 +37,16 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 - **C5 HTTP.** libcurl on macOS and Linux, WinHTTP on Windows. User agent `PTZControl/1.0`; only `http` and `https`.
 - **C6 Errors are redacted.** Any error or log line that passes through the C interface has the camera and SSH
   passwords replaced by `[redacted]`, and unprintable characters removed.
-- **C7 Version.** `ptz_core_version()` returns the app's version (see B5). The event buffer's first line names it.
+- **C7 Version.** `ptz_core_version()` returns the app's version (see B5). The log's first line names it.
 
 ## 2. Window and layout
 
 - **K1 One window**, titled "PTZ Control", with no subtitle. Default size
   1180 × 780, smallest 980 × 680. It can't be tabbed.
 - **K2 Remembered frame.** The window's size and position are restored at the next launch; the first launch centers it.
-- **K3 Layout.** On the left, the **Secure link configuration** panel (300 pt wide). On the right, from the top: the
-  header with the status chip, the camera picture next to the **Current coordinates** panel, the axis travel meters,
-  the target row, the event buffer and a footer line.
+- **K3 Layout.** On the left, the **Connection** panel (300 pt wide). On the right, from the top: the
+  header with the status chip, the camera picture next to the **Current position** panel, the axis travel meters,
+  the target row, the log and a footer line.
 - **K4 Closing.** Closing the window quits the app. If a camera is connected or connecting, the app first disconnects
   (L5), then quits. ⌘Q does the same.
 
@@ -54,7 +54,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 
 - **F1 Route** (segmented): **Local** (the camera is reachable from this computer) or **SSH Host**. The SSH fields show
   only for SSH Host.
-- **F2 Vendor** (segmented): **Bosch/Milesight** (ONVIF) or **Axis** (VAPIX). A note under it reads "ONVIF absolute
+- **F2 Camera type** (segmented): **Bosch/Milesight** (ONVIF) or **Axis** (VAPIX). A note under it reads "ONVIF absolute
   coordinates with camera ONVIF credentials." or "Native VAPIX with HTTP Digest. Pan/tilt in degrees, integer zoom."
 - **F3 SSH host fields:** Host (placeholder `jump.example.com`), Username, Password ("blank for keys / agent"), Port
   (22), Key file ("optional, e.g. ~/.ssh/id_ed25519"; a leading `~` means the home folder).
@@ -79,7 +79,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 - **L1 Connect** (⌘K, the Connect button). The button and menu item become **Cancel** / **Cancel Connection** while
   connecting, and the button becomes **Disconnect** once connected.
 - **L2 Cancel** (⌘K again while connecting) stops an SSH connection in progress.
-- **L3 Connecting never moves the camera.** Once connected, the event buffer shows the camera's name, its units and
+- **L3 Connecting never moves the camera.** Once connected, the log shows the camera's name, its units and
   the advertised pan, tilt and zoom ranges ("not advertised" when missing), and the first position is read at once.
 - **L4 Disconnect** (⌘⇧K, or the Disconnect button) waits for the request in flight, then closes the session and the
   SSH tunnel. It never sends a PTZ stop.
@@ -136,8 +136,8 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 
 ## 7. Instruments
 
-- **I1 Header**: "No camera link", "Connecting to <address>…", or "<address> · <camera name>" with the units below it.
-- **I2 Status chip**: OFFLINE, LINKING, CLOSING, REQUEST (a request is running), READS PAUSED, POSITION OK or
+- **I1 Header**: "Not connected", "Connecting to <address>…", or "<address> · <camera name>" with the units below it.
+- **I2 Status chip**: OFFLINE, CONNECTING, DISCONNECTING, REQUEST (a request is running), READS PAUSED, POSITION OK or
   NO POSITION, with a green, orange or muted lamp.
 - **I3 Camera picture.** The plane, captioned "Camera picture // pan/tilt at the picture's scale — click to aim,
   double-click to move there", shows the camera's live video, or a still picture of its view when there's no video, as large as fits and in
@@ -151,7 +151,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
     red) or stops ("Live view stopped: <reason>. Showing still pictures."). The plate then reads "PICTURE <time
     taken>". A picture is taken after every move or stop once the camera stops (a reading taken after the move that
     isn't MOVING, or 3 s when the camera doesn't report its motion). Until then the picture is dimmed and the plate
-    reads "MOVING · NEW PICTURE WHEN IT STOPS". Without a picture the plane reads "NO CAMERA LINK", "TAKING A
+    reads "MOVING · NEW PICTURE WHEN IT STOPS". Without a picture the plane reads "NOT CONNECTED", "TAKING A
     PICTURE…" or "NO PICTURE" with the reason; a failed picture is logged in red once.
   - **Refresh Picture** (⇧⌘R, or the ⟳ button at the right of the plane's caption, hover text "Refresh Picture: take a
     new picture of the camera's view now, or restart the live view (⇧⌘R)") restarts the live view while it plays
@@ -187,7 +187,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
   points away from the centre move further than the centre does. The result is logged as "View measured: the picture
   spans 60.0° × 36.1° at zoom 1" (or "±0.25 pan × ±0.14 tilt" in the camera's own units), or "Measuring the view
   failed: <reason>" in red (a plain or changing scene, no readings). Each zoom is measured once and remembered for
-  that camera (vendor, address and port) between sessions; at another zoom the view is unmeasured until measured.
+  that camera (camera type, address and port) between sessions; at another zoom the view is unmeasured until measured.
 - **I14 Fine positioning.** A double-click on the picture (with the view measured, and no other zoom typed in the
   target) moves through the core's `ptz_move_to_point`, which makes sure the point really comes to the centre: a
   camera's own positioning lands a little off (ONVIF cameras especially), the measured scale can be off (measured
@@ -218,9 +218,9 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
   small handle marks the target, and the limits are printed at both ends.
 - **I6 Aim on a meter.** The pointer becomes a left-right resize cursor over it. Pointing shows the value under the
   pointer; click or drag to aim that axis alone; double-click to aim and move. Axis zoom snaps to whole numbers.
-- **I7 Current coordinates panel**: PAN, TILT, ZOOM and MOTION in the camera's own digits (or —), each with its
+- **I7 Current position panel**: PAN, TILT, ZOOM and MOTION in the camera's own digits (or —), each with its
   advertised range ("range not advertised", "· integer" for Axis zoom); MOTION says "not reported by camera" when the
-  camera sends no status. Below them, the starting coordinates.
+  camera sends no status. Below them, the starting position.
 - **I8 Footer**: the route (`LOCAL` or `SSH user@host:port`), the camera address and port, the refresh state and
   busy/ready; while disconnected, "credentials stay in memory only · Return connects".
 
@@ -231,7 +231,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 - **M2 Move** (⌘↩, the Move button, Return in a target field, or a double-click on the picture or a meter). An invalid
   number beeps and is logged in red; all axes blank logs "All axes unchanged; no move sent." Success is logged as
   "Move accepted: pan=…, tilt=… (movement may still be in progress)" and the position is read again at once.
-- **M3 Return to Starting Coordinates** (⌘B, the Return to Start button) moves back to the first reading after
+- **M3 Return to Starting Position** (⌘B, the Return to Start button) moves back to the first reading after
   connecting. It fills the target fields with those values; axes the camera didn't report stay unchanged and are
   named in the log. Disabled until a starting position exists.
 - **M4 Stop Motion** (⌘., the red Stop button) sends a PTZ stop.
@@ -241,7 +241,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 
 - **R1 Read-only refresh** of the current position every 2 seconds while connected. Changes are logged as "Current
   coordinates: …".
-- **R2 Starting coordinates** are the first reading after connecting and don't change until the next connection.
+- **R2 Starting position** is the first reading after connecting and doesn't change until the next connection.
 - **R3 Refresh Position** (⌘R) reads now and resumes a paused refresh.
 - **R4 Pause Auto-Refresh / Resume Auto-Refresh** (⌘P).
 - **R5 Pause after failures.** After 3 failed reads in a row the refresh pauses, and the log says to press ⌘R.
@@ -254,7 +254,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
   certificate in your browser." Through SSH the browser gets the forwarded local address.
 - **W2 Fallback.** If no browser opens, a dialog shows the address to open by hand.
 
-## 11. Event buffer
+## 11. Log
 
 - **E1 Session log**: timestamped (HH:mm:ss), monospaced, selectable and copyable; warnings and failures in red. It
   keeps the last 500 lines.
@@ -273,14 +273,14 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
 - **H1 Main Menu** (☰), a framed button at the right end of the main window's header (after the status chip) and of
   Manage Logins' top row, on every platform, holds every menu, each as a submenu, and opens right-aligned under the
   button: PTZ Control (About, Hide, Hide Others, Show All, Quit), Edit (Undo, Redo, Cut, Copy, Paste, Select All),
-  Camera (Connect, Disconnect, Move to Target, Return to Starting Coordinates, Stop Motion, Refresh Position, Pause
+  Camera (Connect, Disconnect, Move to Target, Return to Starting Position, Stop Motion, Refresh Position, Pause
   Auto-Refresh, Refresh Picture, Measure View, Open Camera Web Interface, Manage Logins), View (Show Grid, Phosphor), Window (Minimize, Zoom, Close), Help
   (Coordinate Help). Camera commands are enabled only when they can act. Hover text: "Main Menu: every command of PTZ
   Control, with its shortcut"; VoiceOver reads "Main Menu". On the Mac the menu bar keeps only the app menu macOS
   always shows (About, Services, Hide, Hide Others, Show All, Quit), so on a wide screen no command needs a trip to the
   top of the screen. Every shortcut works from any window, Cut, Copy and Paste in text fields included.
-- **H2 Coordinate Help** (⌘?) explains absolute targets, the units per vendor, blank or `x`, the pan/tilt plane over
-  the picture at its own scale, measuring the view, and aiming on the picture and on the meters, starting coordinates, the 2 s refresh, Stop and the web interface.
+- **H2 Coordinate Help** (⌘?) explains absolute targets, the units per camera type, blank or `x`, the pan/tilt plane over
+  the picture at its own scale, measuring the view, and aiming on the picture and on the meters, starting position, the 2 s refresh, Stop and the web interface.
 - **H3 About** shows the name, the version, "PTZ Coordinates Controller", "ONVIF · Axis VAPIX · Local or SSH",
   "By dunkelherzmann" and a link to the project on GitHub.
 
@@ -300,7 +300,7 @@ What differs from the Mac version today. The open entries in `enhancements.md` a
 - Default size 1180 × 820. The window's size and position aren't remembered.
 - The Advanced fields are always shown, without a disclosure triangle.
 - Enter in any connection field connects while nothing is connected.
-- The event buffer always scrolls to the newest line.
+- The log always scrolls to the newest line.
 - SSH confirmations and the changed host key question default to **No**.
 - About opens as a dialog with the version and a clickable project link.
 
@@ -430,7 +430,7 @@ Each version is built on its own kind of machine. Nothing is cross-compiled.
   username and password from a saved camera login, or open Manage Logins (⇧⌘L)."
 - **P5 Save login.** A checkbox under each section's password, off at first. Once the connection succeeds, "Save Camera
   Login" (or SSH) asks for the login's name, suggesting the name of the login chosen in the Login menu or else the
-  username, with Save and Don't Save; saving under an existing name updates that login. The event buffer says "Saved
+  username, with Save and Don't Save; saving under an existing name updates that login. The log says "Saved
   camera login cam1." (or SSH), and the boxes clear. A failed connection saves nothing. Hover: "Save login — Once connected, save this camera username
   and password to the saved camera logins." (and the same for SSH).
 - **P6 First save.** While nothing has ever been saved, saving asks "Protect Saved Logins": it explains that an
@@ -452,4 +452,4 @@ Each version is built on its own kind of machine. Nothing is cross-compiled.
   - A status line reads "Encrypted with the Administrator Password.", "Stored as plain text.", "Locked." or "No logins
     saved yet."; **Done** (Esc) closes the window. Every button has hover text.
 - **P8 Unreadable file.** If the vault file can't be read (damaged, or from a newer version), it's left untouched,
-  the event buffer says why in red, and the Login menus show "Saved logins unavailable".
+  the log says why in red, and the Login menus show "Saved logins unavailable".

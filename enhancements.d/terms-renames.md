@@ -1,0 +1,4 @@
+- [x] 2026-12-06 (Mac, Linux, Windows): **The app's words follow matching PTZ apps.** The renames approved from the terms table (`docs/terms.md`): LINKING and CLOSING → CONNECTING and DISCONNECTING, No camera link → Not connected, Current coordinates → Current position, Starting coordinates → Starting position (Return to Starting Position; the button stays Return to Start), Secure link configuration → Connection, Vendor → Camera type, Event buffer → Log. In #PR.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
