@@ -75,7 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         add(camera, "Disconnect", #selector(disconnect), "k", [.command, .shift])
         camera.addItem(.separator())
         add(camera, "Move to Target", #selector(move), "\r")
-        add(camera, "Return to Starting Coordinates", #selector(returnToStart), "b")
+        add(camera, "Return to Starting Position", #selector(returnToStart), "b")
         add(camera, "Stop Motion", #selector(stop), ".")
         camera.addItem(.separator())
         add(camera, "Refresh Position", #selector(refresh), "r")
@@ -174,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         let alert = NSAlert()
         alert.messageText = "Coordinate help"
         alert.informativeText = """
-        Targets are absolute positions, not increments. Units depend on the vendor:
+        Targets are absolute positions, not increments. Units depend on the camera type:
         • ONVIF: the camera's advertised absolute space (commonly pan/tilt −1…1, zoom 0…1; not degrees).
         • Axis: pan/tilt in degrees; zoom is an integer in the native range.
 
@@ -184,8 +184,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         The app learns how wide the picture is by measuring it: Measure View (⇧⌘M) turns the camera a little on each axis and back (a few seconds). Each zoom is measured once and remembered for that camera; at a zoom not yet measured, double-clicking the picture measures it first, then moves.
         Drag along a travel meter to aim that axis alone, double-click it to aim and move.
 
-        Starting coordinates are the first reading after connecting and stay fixed. Return to Start (⌘B) sends an absolute move there.
-        Current coordinates refresh every 2 seconds (read-only) unless paused.
+        The starting position is the first reading after connecting and stays fixed. Return to Start (⌘B) sends an absolute move there.
+        The current position refreshes every 2 seconds (read-only) unless paused.
         Stop (⌘.) sends a PTZ stop. Disconnecting never sends a stop.
         Web Interface (⌘L) opens the camera's own page in your browser: HTTP first, HTTPS fallback. No credentials are sent.
         """

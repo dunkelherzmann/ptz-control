@@ -229,7 +229,7 @@ void paint_plane(Plane &p, Graphics &g, float w, float h) {
             g.DrawImage(s.picture.get(), r);
         }
     } else {
-        std::wstring title = !s.enabled ? L"NO CAMERA LINK" : s.picture_note.empty() ? L"TAKING A PICTURE…" : L"NO PICTURE";
+        std::wstring title = !s.enabled ? L"NOT CONNECTED" : s.picture_note.empty() ? L"TAKING A PICTURE…" : L"NO PICTURE";
         SizeF size = measure(g, title, 12, true);
         draw_text(g, title, r.X + (r.Width - size.Width) / 2, r.Y + r.Height / 2 - size.Height - S(2), 12, g_theme.secondary, true);
         if (s.enabled && !s.picture_note.empty()) {

@@ -180,7 +180,7 @@ void PlaneView::paintEvent(QPaintEvent *) {
         p.drawImage(r, s.picture);
         p.restore();
     } else {
-        QString title = !s.enabled ? "NO CAMERA LINK" : s.picture_note.isEmpty() ? "TAKING A PICTURE…" : "NO PICTURE";
+        QString title = !s.enabled ? "NOT CONNECTED" : s.picture_note.isEmpty() ? "TAKING A PICTURE…" : "NO PICTURE";
         double th = QFontMetricsF(mono_font(12, true)).height();
         centred(title, r.center().y() - th - 2, 12, true, g_theme.secondary);
         if (s.enabled && !s.picture_note.isEmpty()) {

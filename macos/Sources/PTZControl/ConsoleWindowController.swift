@@ -2,7 +2,7 @@ import AppKit
 import PTZCore
 
 /// The single console window: link configuration on the left, live
-/// instruments, target entry and the event buffer on the right.
+/// instruments, target entry and the log on the right.
 @MainActor
 final class ConsoleWindowController: NSWindowController, NSWindowDelegate, CameraLinkDelegate {
     enum State { case idle, connecting, connected, disconnecting }
@@ -37,8 +37,8 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
     private let zoomReadout = ReadoutView(title: "ZOOM")
     private let statusReadout = ReadoutView(title: "MOTION")
     private let startReadout = NSTextField(wrappingLabelWithString: "Starting: —")
-    private let headerTitle = NSTextField(labelWithString: "No camera link")
-    private let headerUnits = NSTextField(labelWithString: "Choose a route and vendor, enter the camera details, then Connect.")
+    private let headerTitle = NSTextField(labelWithString: "Not connected")
+    private let headerUnits = NSTextField(labelWithString: "Choose a route and camera type, enter the camera details, then Connect.")
     private let statusChip = StatusChip()
     private let menuButton = InWindowMenu.makeButton()
     private let targetPan = NSTextField()
@@ -111,7 +111,7 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
         guard let window else { return }
         window.contentView = root
 
-        let sidebar = PanelView(caption: "Secure link configuration", content: connection)
+        let sidebar = PanelView(caption: "Connection", content: connection)
         connection.onConnect = { [weak self] in self?.toggleConnection() }
         connection.onManageLogins = { ManageLoginsWindowController.shared.present(store: $0) }
 
@@ -194,7 +194,7 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
             view.setContentHuggingPriority(.required, for: .vertical)
             view.widthAnchor.constraint(equalTo: readouts.widthAnchor).isActive = true
         }
-        let readoutPanel = PanelView(caption: "Current coordinates", content: readouts)
+        let readoutPanel = PanelView(caption: "Current position", content: readouts)
 
         for (field, name) in [(targetPan, "Pan"), (targetTilt, "Tilt"), (targetZoom, "Zoom")] {
             field.placeholderString = "\(name): unchanged"
@@ -229,7 +229,7 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
         targetRow.widthAnchor.constraint(equalTo: targetStack.widthAnchor).isActive = true
         let targetPanel = PanelView(caption: "Target // absolute move", content: targetStack)
 
-        let logPanel = PanelView(caption: "Event buffer // session", content: eventLog)
+        let logPanel = PanelView(caption: "Log // session", content: eventLog)
 
         footer.font = Fonts.mono(10)
 
@@ -492,9 +492,9 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
                 self.lastRead = Date()
                 if self.starting == nil {
                     self.starting = snapshot
-                    self.eventLog.append("Starting coordinates: \(Self.describe(snapshot))")
+                    self.eventLog.append("Starting position: \(Self.describe(snapshot))")
                 }
-                if snapshot != self.current, self.current != nil { self.eventLog.append("Current coordinates: \(Self.describe(snapshot))") }
+                if snapshot != self.current, self.current != nil { self.eventLog.append("Current position: \(Self.describe(snapshot))") }
                 self.current = snapshot
             case .failure(let error):
                 if error.linkLost { self.linkLost(error.message); return }
@@ -595,11 +595,11 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
     @objc func returnToStart(_ sender: Any?) {
         guard state == .connected else { return }
         guard let s = starting, !s.isEmpty else {
-            eventLog.append("Starting coordinates unavailable; no return move sent", warning: true)
+            eventLog.append("Starting position unavailable; no return move sent", warning: true)
             return
         }
         let missing = [("pan", s.pan), ("tilt", s.tilt), ("zoom", s.zoom)].filter { $0.1 == nil }.map(\.0)
-        var note = "Returning to starting coordinates"
+        var note = "Returning to starting position"
         if !missing.isEmpty { note += "; unavailable axes left unchanged: " + missing.joined(separator: ", ") }
         eventLog.append(note)
         // Show the start position as the target, so the plane and meter handles move there too.
@@ -931,14 +931,14 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate, Camer
             headerTitle.stringValue = "\(settings.cameraHost) · \(info.name)"
             headerUnits.stringValue = info.units
         } else {
-            headerTitle.stringValue = state == .connecting ? "Connecting to \(settings.cameraHost)…" : "No camera link"
-            headerUnits.stringValue = "Choose a route and vendor, enter the camera details, then Connect."
+            headerTitle.stringValue = state == .connecting ? "Connecting to \(settings.cameraHost)…" : "Not connected"
+            headerUnits.stringValue = "Choose a route and camera type, enter the camera details, then Connect."
         }
 
         let chipText: String = switch state {
         case .idle: "OFFLINE"
-        case .connecting: "LINKING"
-        case .disconnecting: "CLOSING"
+        case .connecting: "CONNECTING"
+        case .disconnecting: "DISCONNECTING"
         case .connected: link.isBusy ? "REQUEST" : paused ? "READS PAUSED" : current?.isEmpty == false ? "POSITION OK" : "NO POSITION"
         }
         let chipLevel: StatusChip.Level = switch state {
@@ -1158,7 +1158,7 @@ final class StatusChip: NSView {
     }
 }
 
-/// Monospaced, timestamped event buffer.
+/// Monospaced, timestamped log.
 final class EventLogView: NSScrollView {
     private let textView = NSTextView()
     private var lines = 0

@@ -141,7 +141,7 @@ public:
             else if (!pt.empty() || !z.empty()) result.move_status = pt.empty() ? z : pt;
         }
         if (!result.pan.available && !result.tilt.available && !result.zoom.available)
-            throw Error("Camera did not report its current coordinates");
+            throw Error("Camera did not report its current position");
         return result;
     }
 

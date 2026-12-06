@@ -121,7 +121,7 @@ final class ConnectionPanel: NSView, Themed, NSTextFieldDelegate {
         }
 
         let routeCaption = caption("Route")
-        let vendorCaption = caption("Camera vendor")
+        let vendorCaption = caption("Camera type")
         let sshCaption = caption("SSH host")
         sshRows = [sshCaption, row("Login", sshLogin), row("Host", sshHost), row("Username", sshUser),
                    row("Password", sshPassword), row("Port", sshPort), row("Key file", sshKey), row("", saveSSH)]

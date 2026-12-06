@@ -80,7 +80,7 @@ someone else needs its quarantine flag removed once (see [Installing](#installin
 ## Use
 
 1. Choose the route: **Local** (camera reachable from this Mac) or **SSH Host**.
-2. Choose the vendor: **Bosch/Milesight** (ONVIF) or **Axis** (VAPIX).
+2. Choose the camera type: **Bosch/Milesight** (ONVIF) or **Axis** (VAPIX).
 3. Enter the camera details and **Connect** (⌘K). Connecting never moves the camera.
 
 | Action | How |
@@ -90,7 +90,7 @@ someone else needs its quarantine flag removed once (see [Installing](#installin
 | New picture | ⇧⌘R, or ⟳ above the picture |
 | Show or hide the grid | View ▸ Show Grid (⌘'), or the grid button above the picture |
 | Keep an axis | leave its field blank (or `x`) |
-| Return to starting coordinates | ⌘B |
+| Return to starting position | ⌘B |
 | Stop motion | ⌘. |
 | Refresh / pause the 2 s read-only refresh | ⌘R / ⌘P |
 | Open the camera's own web page | ⌘L |

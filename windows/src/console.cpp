@@ -1,5 +1,5 @@
 // The console window: link configuration, live instruments, target entry and
-// the event buffer. Logic mirrors the macOS ConsoleWindowController.
+// the log. Logic mirrors the macOS ConsoleWindowController.
 #include "app.h"
 
 #include <windowsx.h>
@@ -131,7 +131,7 @@ void wipe(HWND edit) {
     SecureZeroMemory(t.data(), t.size() * sizeof(wchar_t));
 }
 
-// ---- event buffer -----------------------------------------------------------------
+// ---- log --------------------------------------------------------------------------
 
 void log_line(const std::wstring &line, bool warning = false) {
     SYSTEMTIME now;
@@ -632,9 +632,9 @@ void refresh() {
             g->last_read = GetTickCount64();
             if (!g->starting) {
                 g->starting = snapshot;
-                log_line(L"Starting coordinates: " + describe(snapshot));
+                log_line(L"Starting position: " + describe(snapshot));
             }
-            if (g->current && !(snapshot == *g->current)) log_line(L"Current coordinates: " + describe(snapshot));
+            if (g->current && !(snapshot == *g->current)) log_line(L"Current position: " + describe(snapshot));
             g->current = snapshot;
         } else {
             if (result.link_lost) {
@@ -917,14 +917,14 @@ void send_move() {
 void return_to_start() {
     if (g->state != State::Connected) return;
     if (!g->starting || g->starting->empty()) {
-        log_line(L"Starting coordinates unavailable; no return move sent", true);
+        log_line(L"Starting position unavailable; no return move sent", true);
         return;
     }
     const Snapshot &s = *g->starting;
     std::wstring missing;
     for (auto [name, r] : {std::pair{L"pan", &s.pan}, std::pair{L"tilt", &s.tilt}, std::pair{L"zoom", &s.zoom}})
         if (!*r) missing += (missing.empty() ? L"" : L", ") + std::wstring(name);
-    log_line(L"Returning to starting coordinates" + (missing.empty() ? L"" : L"; unavailable axes left unchanged: " + missing));
+    log_line(L"Returning to starting position" + (missing.empty() ? L"" : L"; unavailable axes left unchanged: " + missing));
     Target t;
     if (s.pan) t.pan = s.pan->value;
     if (s.tilt) t.tilt = s.tilt->value;
@@ -1088,7 +1088,7 @@ void open_web() {
 
 void show_help() {
     MessageBoxW(g->hwnd,
-                L"Targets are absolute positions, not increments. Units depend on the vendor:\n"
+                L"Targets are absolute positions, not increments. Units depend on the camera type:\n"
                 L"\u2022 ONVIF: the camera's advertised absolute space (commonly pan/tilt \u22121\u20261, zoom 0\u20261; not degrees).\n"
                 L"\u2022 Axis: pan/tilt in degrees; zoom is an integer in the native range.\n\n"
                 L"Leave a target field blank (or type x) to keep that axis unchanged.\n"
@@ -1108,9 +1108,9 @@ void show_help() {
                 L"little on each axis and back (a few seconds). Each zoom is measured once and remembered for that camera; at "
                 L"a zoom not yet measured, double-clicking the picture measures it first, then moves.\n"
                 L"Drag along a travel meter to aim that axis alone, double-click it to aim and move.\n\n"
-                L"Starting coordinates are the first reading after connecting and stay fixed. "
+                L"The starting position is the first reading after connecting and stays fixed. "
                 L"Return to Start (Ctrl+B) sends an absolute move there.\n"
-                L"Current coordinates refresh every 2 seconds (read-only) unless paused (Ctrl+P).\n"
+                L"The current position refreshes every 2 seconds (read-only) unless paused (Ctrl+P).\n"
                 L"Stop (Ctrl+.) sends a PTZ stop. Disconnecting never sends a stop.\n"
                 L"Web Interface (Ctrl+L) opens the camera's own page in your browser: HTTP first, HTTPS fallback. "
                 L"No credentials are sent.\n\n"
@@ -1181,7 +1181,7 @@ void layout() {
     move(g->route_local, x, y, w / 2, S(26));
     move(g->route_ssh, x + w / 2, y, w - w / 2, S(26));
     y += S(34);
-    caption(L"CAMERA VENDOR");
+    caption(L"CAMERA TYPE");
     move(g->vendor_onvif, x, y, w / 2, S(26));
     move(g->vendor_axis, x + w / 2, y, w - w / 2, S(26));
     y += S(30);
@@ -1315,7 +1315,7 @@ void paint(HDC dc, const RECT &rc) {
     const Theme &t = g->theme;
     bool connected = g->state == State::Connected;
 
-    panel(gr, g->sidebar, L"SECURE LINK CONFIGURATION");
+    panel(gr, g->sidebar, L"CONNECTION");
     for (const auto &c : g->captions)
         text(gr, c.text, RectF(static_cast<float>(c.x), static_cast<float>(c.y), SF(260), SF(15)), 10, t.secondary, true,
              FontStyleBold);
@@ -1335,9 +1335,9 @@ void paint(HDC dc, const RECT &rc) {
     const Settings &s = g->settings;
     std::wstring title = connected && g->info ? s.camera_host + L" \u00b7 " + g->info->name
                        : g->state == State::Connecting ? L"Connecting to " + s.camera_host + L"\u2026"
-                                                       : L"No camera link";
+                                                       : L"Not connected";
     std::wstring units = connected && g->info ? g->info->units
-                                              : L"Choose a route and vendor, enter the camera details, then Connect.";
+                                              : L"Choose a route and camera type, enter the camera details, then Connect.";
     float header_w = static_cast<float>(g->chip.left - g->header.left - S(12));
     text(gr, title, RectF(static_cast<float>(g->header.left), static_cast<float>(g->header.top), header_w, SF(24)), 17, t.text,
          false, FontStyleBold);
@@ -1347,8 +1347,8 @@ void paint(HDC dc, const RECT &rc) {
     COLORREF chip_color = t.secondary;
     switch (g->state) {
         case State::Idle: chip = L"OFFLINE"; chip_color = t.secondary; break;
-        case State::Connecting: chip = L"LINKING"; chip_color = t.dark && g->phosphor != Phosphor::System ? t.accent : t.start; break;
-        case State::Disconnecting: chip = L"CLOSING"; chip_color = t.start; break;
+        case State::Connecting: chip = L"CONNECTING"; chip_color = t.dark && g->phosphor != Phosphor::System ? t.accent : t.start; break;
+        case State::Disconnecting: chip = L"DISCONNECTING"; chip_color = t.start; break;
         case State::Connected: {
             bool ok = g->current && !g->current->empty();
             chip = link_busy(g->link) ? L"REQUEST" : g->paused ? L"READS PAUSED" : ok ? L"POSITION OK" : L"NO POSITION";
@@ -1375,9 +1375,9 @@ void paint(HDC dc, const RECT &rc) {
 
     panel(gr, g->plane_panel, L"CAMERA PICTURE // PAN/TILT AT THE PICTURE'S SCALE \u2014 CLICK TO AIM, DOUBLE-CLICK TO MOVE THERE", SF(54));
     panel(gr, g->meters_panel, L"AXIS TRAVEL // % OF ADVERTISED LIMITS \u2014 DRAG TO AIM, DOUBLE-CLICK TO MOVE");
-    panel(gr, g->readout_panel, L"CURRENT COORDINATES");
+    panel(gr, g->readout_panel, L"CURRENT POSITION");
     panel(gr, g->target_panel, L"TARGET // ABSOLUTE MOVE");
-    panel(gr, g->log_panel, L"EVENT BUFFER // SESSION");
+    panel(gr, g->log_panel, L"LOG // SESSION");
 
     // Readouts: camera's own digits, or an em dash when unavailable.
     const CameraInfo empty_info;
@@ -1583,7 +1583,7 @@ HMENU build_menu() {
     if (text) SendMessageW(focus, EM_GETSEL, reinterpret_cast<WPARAM>(&from), reinterpret_cast<LPARAM>(&to));
     bool selected = to > from;
     AppendMenuW(edit, editable && SendMessageW(focus, EM_CANUNDO, 0, 0) ? on : off, CMD_UNDO, L"Undo\tCtrl+Z");
-    // Plain Windows edit fields keep one undo step and no redo; rich edit fields (the event buffer) have both.
+    // Plain Windows edit fields keep one undo step and no redo; rich edit fields (the log) have both.
     AppendMenuW(edit, editable && rich && SendMessageW(focus, EM_CANREDO, 0, 0) ? on : off, CMD_REDO, L"Redo\tCtrl+Shift+Z");
     AppendMenuW(edit, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(edit, editable && selected ? on : off, CMD_CUT, L"Cut\tCtrl+X");
@@ -1596,7 +1596,7 @@ HMENU build_menu() {
     AppendMenuW(camera, connected ? on : off, CMD_DISCONNECT, L"Disconnect\tCtrl+Shift+K");
     AppendMenuW(camera, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(camera, connected ? on : off, CMD_MOVE, L"Move to Target\tCtrl+Enter");
-    AppendMenuW(camera, connected ? on : off, CMD_RETURN, L"Return to Starting Coordinates\tCtrl+B");
+    AppendMenuW(camera, connected ? on : off, CMD_RETURN, L"Return to Starting Position\tCtrl+B");
     AppendMenuW(camera, connected ? on : off, CMD_STOP, L"Stop Motion\tCtrl+.");
     AppendMenuW(camera, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(camera, connected ? on : off, CMD_REFRESH, L"Refresh Position\tCtrl+R");
