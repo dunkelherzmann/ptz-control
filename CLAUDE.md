@@ -20,7 +20,9 @@ Each system's version is built and tested on its own computer.
 - Linux: `linux/scripts/build.sh`, `scripts/test-core.sh`, `linux/scripts/test.sh`.
 - Windows: `windows\scripts\build.ps1` (`-NoDesktopCopy` leaves the desktop's copy alone), `windows\scripts\test.ps1`.
 - `scripts/check.sh [-w] [mac linux windows]` runs all of that on the three computers through Master Control. Run it
-  before merging: GitHub only builds the Linux and Windows versions and runs no app tests.
+  before merging: GitHub only builds the Linux and Windows versions and runs no app tests. A machine marked down (`slot.py
+  down`) is skipped as "skipped (down), owed" and its check added to the agent queue's `owed-checks.md`
+  (`node --test scripts/check-down-test.mjs`).
 - `scripts/test-ssh.sh` tests the SSH route. It changes `~/.ssh/known_hosts` while it runs and puts it back.
 
 ## Traps
