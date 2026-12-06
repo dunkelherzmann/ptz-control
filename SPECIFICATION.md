@@ -18,8 +18,8 @@ id (for example **M3**), which `enhancements.md` and `bugs.md` use. What each pl
 **Shortcuts.** The Mac shortcuts are given here. Windows and Linux use Ctrl in place of ⌘ and Alt in place of ⌥. On
 every platform the menus sit under a ☰ button in the window, never only in a menu bar at the top of the screen.
 
-**Hover text.** Only the saved-login controls (§17) have hover text so far, on every platform. `enhancements.md` lists
-the rest as an open entry.
+**Hover text.** The saved-login controls (§17, on every platform), the ☰ Main Menu (H1), ⟳ and the grid button (I3,
+I12) have hover text. `enhancements.md` lists the rest as an open entry.
 
 ## 1. Core
 
@@ -389,11 +389,11 @@ Each version is built on its own kind of machine. Nothing is cross-compiled.
   and vault file, off screen and out of the Dock) against the mock camera twice: first it ticks Save login and checks
   the camera login reached the vault, then it starts from a wrong username, fills the fields from the saved login and
   checks that the camera moved. Then, against a mock camera without video, it checks the still pictures: one on
-  connecting, a move to the pan and tilt aimed at on the range plane, and a new picture once the camera stops. Last, it
+  connecting, a move to the pan and tilt aimed at on the range plane, and a new picture once the camera stops. Next, it
   checks the live view plays the mock camera's H.264 video, that aiming on the plane over it moves the camera, and that
-  Show Grid turned off is remembered. A last run double-clicks a point of an Axis camera's picture before its view is
+  Show Grid turned off is remembered. Another run double-clicks a point of an Axis camera's picture before its view is
   measured and checks that the view is measured and remembered and that the camera moves to that point's pan and tilt
-  (the mock draws its Axis pictures through a lens, 60° wide). Another double-clicks a point of a realistic ONVIF
+  (the mock draws its Axis pictures through a lens, 60° wide). A further run double-clicks a point of a realistic ONVIF
   mock's picture (`--onvif-real --picture-lag 1`) and checks the move was corrected until the point's direction, as the mock reports
   it, is within 0.2° of the centre. It saves pictures of the window, of Manage Logins, of
   the Edit form and of the live view. `linux/scripts/test.sh` does the same with the installed Flatpak (T5).
