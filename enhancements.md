@@ -153,3 +153,7 @@ A box is ticked once the change has shipped. A request that covers several platf
 
 - [x] 2026-12-06 (Mac): **check.sh skips a machine marked down and records the owed check.** Herbert's rule, relayed by the Commander: when a machine stops answering, reroute and don't hold work for it. A machine marked down (0 in the agent queue's `crew-slots.json`, read by `slot.py down`) isn't run; its line reads "windows: skipped (down), owed", `slot.py owe` adds the commit to the queue's `owed-checks.md`, and the run passes if the machines that ran pass; a run where every machine asked for is down says "nothing ran". `scripts/check-down-test.mjs` covers both machines up, Windows down, Windows down with Linux failing, both down, and only Linux asked for and down.
   - [x] Mac
+- [x] 2026-12-06 (Mac, Linux, Windows): **The app's words follow matching PTZ apps.** The renames approved from the terms table (`docs/terms.md`): LINKING and CLOSING → CONNECTING and DISCONNECTING, No camera link → Not connected, Current coordinates → Current position, Starting coordinates → Starting position (Return to Starting Position; the button stays Return to Start), Secure link configuration → Connection, Vendor → Camera type, Event buffer → Log. In #31.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
