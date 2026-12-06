@@ -148,3 +148,5 @@ A box is ticked once the change has shipped. A request that covers several platf
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
+- [ ] 2026-12-06 (Mac): **`scripts/mutants.sh`, as the other repos have** (*found in review*, the 2026-12-02 sweep and the 2026-12-06 drafts review: the setup standard runs mutation tests on core changes, and this repo has no script for it). Best done with the planned move to a Rust core, where `cargo mutants` applies; until then the C++ core has no mutation tool in the standard.
+  - [ ] Mac
