@@ -218,7 +218,7 @@ I12) have hover text. `enhancements.md` lists the rest as an open entry.
   small handle marks the target, and the limits are printed at both ends.
 - **I6 Aim on a meter.** The pointer becomes a left-right resize cursor over it. Pointing shows the value under the
   pointer; click or drag to aim that axis alone; double-click to aim and move. Axis zoom snaps to whole numbers.
-- **I7 Current position panel**: PAN, TILT, ZOOM and MOTION in the camera's own digits (or —), each with its
+- **I7 Current position panel**: PAN, TILT, ZOOM and MOTION in the camera's own digits (or —), each with its <!-- humanize: ok -->
   advertised range ("range not advertised", "· integer" for Axis zoom); MOTION says "not reported by camera" when the
   camera sends no status. Below them, the starting position.
 - **I8 Footer**: the route (`LOCAL` or `SSH user@host:port`), the camera address and port, the refresh state and
