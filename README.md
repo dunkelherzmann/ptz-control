@@ -28,15 +28,15 @@
   <a href="#downloads"><b>Download PTZ Control</b></a> ·
   <a href="https://github.com/dunkelherzmann/ptz-control/releases">Releases</a> ·
   <a href="SPECIFICATION.md">Specification</a> ·
-  <a href="#herbs-apps">Herb's apps</a>
+  <a href="https://github.com/dunkelherzmann">All of Herb's apps</a>
 </p>
 
 <br>
 
 <p align="center">
-  <img src="docs/readme/window.png" alt="PTZ Control's window on a Mac, connected to an Axis test camera with its view measured: the Connection panel on the left; on the right the camera's picture with the pan and tilt lines drawn over it at its own scale, the current position, travel meters for pan, tilt and zoom, the target fields and the log" width="100%">
+  <img src="docs/readme/window.png" alt="PTZ Control's window on a Mac, connected to an ONVIF test camera with its view measured: the Connection panel on the left; on the right the camera's picture with the pan and tilt lines drawn over it at its own scale, the current position, travel meters for pan, tilt and zoom, the target fields and the log of the measured move" width="100%">
   <br>
-  <sub>An Axis test camera with its view measured: pan and tilt lines over its picture, the position and the meters.</sub>
+  <sub>An ONVIF test camera with its view measured: pan and tilt lines over its picture, the position and the meters.</sub>
 </p>
 
 <p align="center">
@@ -78,7 +78,7 @@
 1. **Route:** choose **Local** (the camera is reachable from this computer) or **SSH Host**.
 2. **Camera:** choose **Bosch/Milesight** (ONVIF) or **Axis** (VAPIX) and enter its details.
 3. **Connect** (⌘K). Connecting never moves the camera: it reads the position and shows the picture.
-4. **Aim and move:** click the picture, drag a travel meter or type pan, tilt and zoom, then **Move** (⌘↩).
+4. **Aim and move:** click the picture, drag a travel meter or type pan, tilt and zoom, then **Move** (⌘↩︎).
 
 ## Features
 
@@ -118,7 +118,7 @@ How each part works is in [SPECIFICATION.md](SPECIFICATION.md).
 | Keys | Does |
 |---|---|
 | ⌘K | Connect, or Cancel while connecting |
-| ⌘↩ | Move to the target (also Return in a target field, or a double-click on the picture or a meter) |
+| ⌘↩︎ | Move to the target (also Return in a target field, or a double-click on the picture or a meter) |
 | ⌘B | Return to Starting Position |
 | ⌘. | Stop Motion |
 | ⌘R, ⌘P | Refresh the position, pause or resume the 2 s refresh |
@@ -231,7 +231,7 @@ notices. Qt 6, libcurl, OpenSSL and the OpenSSH client come from the `org.kde.Pl
 Flatpak installs from Flathub with the app and keeps updated. It runs on any distribution with Flatpak and
 needs no root:
 
-```bash
+```text
 flatpak install --user PTZ-Control-<version>-x86_64.flatpak
 flatpak run org.ptzcontrol.app
 ```
@@ -281,19 +281,7 @@ promised or given. What has been reported and what's done is tracked in the open
 
 ---
 
-## Herb's apps
-
-Apps by dunkelherzmann, each for macOS, Linux and Windows unless it says otherwise.
-
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | App | What it's for | Status |
-|:-:|---|---|---|
-| <img src="linux/res/icons/128.png" alt="" width="40" height="40"> | **PTZ Control** | Reads and sets pan, tilt and zoom on ONVIF and Axis cameras | [Available](https://github.com/dunkelherzmann/ptz-control/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/gallery-syncer/main/app/assets/icon-256.png" alt="" width="40" height="40"> | **[Gallery Syncer](https://github.com/dunkelherzmann/gallery-syncer)** | Moves photos and videos, with their metadata, between a folder, Immich, iCloud Photos, Google Photos and Google Drive | [Available](https://github.com/dunkelherzmann/gallery-syncer/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/herbs-download-manager/main/app/assets/icon-128.png" alt="" width="40" height="40"> | **[Herb's Download Manager](https://github.com/dunkelherzmann/herbs-download-manager)** | Downloads over many connections and mirrors, with an Android app | [Available](https://github.com/dunkelherzmann/herbs-download-manager/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/herbs-terminal/main/app/assets/icon-256.png" alt="" width="40" height="40"> | **[Herb's Terminal](https://github.com/dunkelherzmann/herbs-terminal)** | A terminal for administrators: every tab pairs a shell with a file explorer that follows it over SSH | [Available](https://github.com/dunkelherzmann/herbs-terminal/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/herbs-contacts-optimizer/main/app/assets/icon-256.png" alt="" width="40" height="40"> | **[Herb's Contacts Optimizer](https://github.com/dunkelherzmann/herbs-contacts-optimizer)** | Cleans up address books: duplicates, merges, repairs and country codes | [Available](https://github.com/dunkelherzmann/herbs-contacts-optimizer/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/master-control/main/app/assets/icon.png" alt="" width="40" height="40"> | **[Master Control](https://github.com/dunkelherzmann/master-control)** | Lets AI coding agents see and drive a computer, and watch what an app does | [Available](https://github.com/dunkelherzmann/master-control/releases/latest) |
-| <img src="https://raw.githubusercontent.com/dunkelherzmann/remixer/main/icon/preview/icon-192.png" alt="" width="40" height="40"> | **[Herb's Remixer](https://github.com/dunkelherzmann/remixer)** | Splits, identifies and tags music (Android) | Early&nbsp;work |
+[← All of Herb's apps](https://github.com/dunkelherzmann)
 
 ## Credits
 
