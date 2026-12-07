@@ -53,7 +53,7 @@
 <table>
   <tr>
     <td width="25%" valign="top">
-      <h3>🎯&nbsp;&nbsp;Aim on the picture</h3>
+      <h3>🎯&nbsp;&nbsp;Click to aim</h3>
       Click a point of the camera's picture to aim there, double-click to move: the plane is drawn at the picture's own scale.
     </td>
     <td width="25%" valign="top">
