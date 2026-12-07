@@ -45,3 +45,4 @@ Items marked *found in testing* were found while testing other work, not reporte
   - [x] Linux
   - [x] Windows
 - [x] 2026-11-30: **There was no `CLAUDE.md`**, so every session had to work out the layout and the test commands again. *Found in testing*. #25
+- [ ] 2026-12-07: **The README's window picture cuts the log's top line in half.** The picture comes from the measured-view run of `macos/scripts/test.sh`, where the log is scrolled to its end; a retake with the top line whole (or a taller window) fixes it. *Found by the Designer, README round 2*. #35
