@@ -1,0 +1,1 @@
+- [ ] 2026-12-07: **The README's window picture cuts the log's top line in half.** The picture comes from the measured-view run of `macos/scripts/test.sh`, where the log is scrolled to its end; a retake with the top line whole (or a taller window) fixes it. *Found by the Designer, README round 2*. #35
