@@ -1,0 +1,162 @@
+# Enhancements
+
+Every enhancement requested for PTZ Control, oldest first. New requests are added at the end and nothing is removed.
+A box is ticked once the change has shipped. A request that covers several platforms has a box for each, and its main box is ticked when they're all done.
+
+- [x] **Get the repository ready to be public.** Personal data was removed from the whole history, the repo was recreated with that clean history, and it was made public. *Requested 2026-11-07.* Done 2026-11-07.
+- [x] **Say that the app is provided as is, without support,** in the README. *Requested 2026-11-07.* Done 2026-11-07 (the README's Support section).
+- [x] **Protect the `main` branch** from force pushes and deletion. *Requested 2026-11-07.* Done 2026-11-07 (a "Protect main" ruleset).
+- [x] **Keep these trackers:** `enhancements.md` and `bugs.md`, updated as requests come in and as they're done. *Requested 2026-11-07.* Set up in #1.
+- [x] **Build each platform's app on its own machine.** The Windows app is built on Windows with the Visual Studio C++ Build Tools (`scripts/build-windows.ps1`, still one static portable `.exe`), and the Linux AppImage on Linux in a rootless Podman container (`scripts/build-linux.sh`), instead of cross-compiling with mingw-w64 and Apple `container` VMs on the Mac. *Requested 2026-11-08.* Linux and Windows. Done in #2.
+  - [x] Windows
+  - [x] Linux
+- [x] **Ship the Linux app as a Flatpak instead of an AppImage.** `org.ptzcontrol.app` on KDE's Qt 6 runtime, built on the Linux machine with flatpak-builder (`scripts/build-linux.sh`) and tested against the mock camera (`scripts/test-linux.sh`). *Requested 2026-11-08.* Linux. Done in #3.
+- [x] **Login vaults for SSH hosts and for cameras,** like Herb's Terminal's login vault. Two separate stores: one for SSH logins, one for camera logins. Both are unlocked by the same Administrator Password, but they stay independent of each other: one SSH host can be used with several different camera logins, and a local camera (the Local route) needs no SSH login at all. *Requested 2026-11-08.* Mac, Linux and Windows. Released in [1.0.49](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.49).
+  - [x] Mac (#9)
+  - [x] Linux (#10)
+  - [x] Windows (#11)
+- [x] **Keep a specification and a plan per version:** `SPECIFICATION.md` describes every feature with its id, platforms, shortcut and hover text, and the builds per platform; `pending.md` (macOS), `windows/pending.md` and `linux/pending.md` list what each version still lacks or gets wrong, in build order. *Requested 2026-11-08.* Done in #5.
+- [x] **The title bar reads "PTZ Control",** on every platform: no "PTZ Coordinates Controller by my old name" subtitle or suffix. *Requested 2026-11-08.* Mac, Linux and Windows. Done in #8. Released in [1.0.49](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.49).
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] **Windows: a portable `.exe` on the desktop.** PTZ Control for Windows stays a single static `PTZControl.exe` with no installer, runtime or anything added to the system, and every new Windows build is copied to the Windows PC's desktop as `PTZ Control.exe` so it's easy to find. *Requested 2026-11-08 · Windows.*
+  - [x] Single static portable `.exe` (already the case)
+  - [x] Copied to the desktop by `scripts\build-windows.ps1` on every build (PR #7)
+- [x] **Saved logins keep only usernames and passwords,** for both the SSH logins and the camera logins: no host, port or key file. *Requested 2026-11-08.* Mac, Linux and Windows. Released in [1.0.49](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.49).
+  - [x] Mac (#10)
+  - [x] Linux (#10)
+  - [x] Windows (#11)
+- [x] **Saved logins have a Name,** so one username can be saved with different passwords (for example `cam1` and `cam2`, both `admin`). Lists show Name, Username and Password; the Name tells logins apart. *Requested 2026-11-08.* Mac, Linux and Windows. Done in #15; released in [1.0.60](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.60).
+  - [x] Mac (#15)
+  - [x] Linux (#15)
+  - [x] Windows (#15)
+
+- [x] **Keep each platform's files in its own folder.** The root holds only what applies to the whole project (shared core, docs, trackers, version and cross-platform scripts); `macos/`, `linux/` and `windows/` each hold their own build and test scripts and `pending.md`. Also line endings fixed by `.gitattributes`, a build check on every pull request (GitHub Actions on macOS, Linux and Windows), and the duplicate root `ptz-control.sh` removed (it lives in `legacy/`). *Requested 2026-11-09.* All platforms. Done in #19.
+
+- [x] **All menus and submenus in the app's window, on macOS too.** Nothing in the macOS menu bar beyond the app menu macOS always shows, so on wide screens no command needs a trip to the top of the screen. Top priority: the next item in every `pending.md`. *Requested 2026-11-09.* All platforms.
+  - [x] Mac (#22)
+  - [x] Linux (#23)
+  - [x] Windows (#23)
+- [x] **Tests watch what the app does in the background** (asked 2026-11-10, Linux and Windows). Each test run of the app goes through the master-control skill: a crash, a window that stops responding, a write outside the test folders (Linux) or a change to the real app's settings and saved logins fails the run. `PTZ_NO_OBSERVE=1` turns it off.
+  - [x] Linux (`linux/scripts/test.sh`)
+  - [x] Windows (`windows/scripts/test.ps1`)
+- [x] **Plain wording in the explanatory docs** (asked 2026-11-12, all platforms). A pass with the humanizer skill over `README.md` and `SPECIFICATION.md`. In #27: the README's opening says what the app leaves out in a full sentence. The rest already read plainly.
+- [x] **Release 1.0.76 on GitHub,** with the latest build for each system (asked 2026-11-12, all platforms). Published as `v1.0.76` from #27's commit: the Mac zip, the Linux Flatpak and the Windows zip, each built on its own system and passing the app's tests there. Installed on the Mac, Linux and Windows.
+- [x] **A clean repository** (asked 2026-11-12, all platforms). The project moved to a new repository of the same name with a rewritten history. Pull request numbers up to #30 in these files refer to the earlier repository, which is gone; the releases were carried over with their files and notes, and `main` keeps its protection.
+- [x] **The ☰ Main Menu button in the same place on the Mac as on Linux and Windows** (asked 2026-11-13, Mac). It moves from beside the window controls to the right end of the window's header, after the status chip, and to the right of Manage Logins' top row, framed like the window's other buttons; the menu opens right-aligned under it. Done in #2.
+- [x] **Release 1.0.81 for macOS on GitHub** (asked 2026-11-13, Mac). Published as `v1.0.81` from #2's commit with the Mac zip; Windows and Linux haven't changed, and the notes point to 1.0.76 for them.
+- [x] **Aim from the camera's picture** (asked 2026-11-13, all platforms). A still picture of the camera's current view under the position plane, with the plane's grid drawn over it: clicking a point of the picture aims at it, and the camera moves so that point comes to the centre. The window grows to fit the picture. A Range | Picture switch keeps the whole-range plane. ONVIF uses `GetSnapshotUri` and a move in the field-of-view space, Axis `image.cgi` and `center=`.
+  - [x] Mac (#4)
+  - [x] Linux (#5)
+  - [x] Windows (#5)
+- [x] **The camera picture by default, without Range** (asked 2026-11-14, all platforms). The plane always shows the camera's picture: the Range | Picture switch, View ▸ Whole Range and Camera Picture, and the whole-range plane are gone. The ⟳ Refresh Picture button stays.
+  - [x] Mac (#5)
+  - [x] Linux (#5)
+  - [x] Windows (#5)
+- [x] **Live view of the camera's video** (asked 2026-11-14, all platforms), if possible, in place of the still picture. Built as real video: the camera's H.264 or H.265 RTSP stream, played by the core and decoded with each system's own decoder, with still pictures when there's no video.
+  - [x] Mac (#7)
+  - [x] Linux (#7)
+  - [x] Windows (#7)
+- [x] **Aim from the picture on every camera, with the coordinates drawn over it** (asked 2026-11-14, all platforms). A camera without ONVIF's field-of-view move can't aim from its picture today; measure its field of view (turn it a known amount and compare the pictures) so a point of the picture becomes a pan/tilt target, and draw the pan/tilt grid, start, target and trail over the picture. Built as Camera ▸ Measure View, measured on its own the first time such a camera moves toward a point of its picture; pan and tilt label the picture's edges and the start, target and current position show on it. The trail of past positions is left out, since the picture itself shows where the camera has been looking.
+  - [x] Mac (#6)
+  - [x] Linux (#6)
+  - [x] Windows (#6)
+- [x] **The pan/tilt range plane over the live video, in place of Measure View** (asked 2026-11-14, all platforms). Draw the whole-range plane as before (grid, zero axes, range labels, trail, start, target and the current position) on top of the live video or picture, and aim on it in pan/tilt as before: a click fills the targets, a double-click moves there. Measure View and the measured coordinates on the picture go.
+  - [x] Mac (#8)
+  - [x] Linux (#8)
+  - [x] Windows (#8)
+- [x] **Show or hide the grid** (asked 2026-11-14, all platforms): a toggle for the plane's grid over the picture.
+  - [x] Mac (#8)
+  - [x] Linux (#8)
+  - [x] Windows (#8)
+- [x] **The range plane follows the camera, its crosshair at the picture's centre** (asked 2026-11-14, all platforms). Pan 0, tilt 0 stays fixed in the camera's coordinates; the plane is drawn around where the camera points, so the reticle stays where the picture's width and height meet, and the grid, zero axes, range edges, start and target move under it as the camera moves.
+  - [x] Mac (#9)
+  - [x] Linux (#9)
+  - [x] Windows (#9)
+- [x] **Centre the plane on a move's target at once** (asked 2026-11-14, all platforms): when a move is sent, centre the plane on its target straight away instead of waiting for the camera's readings, and let the readings correct it once the camera stops.
+  - [x] Mac (#10)
+  - [x] Linux (#10)
+  - [x] Windows (#10)
+- [x] **`scripts/check.sh`: build and test on all three machines before merging** (asked 2026-11-20, developer tooling): the Mac builds and runs the core and app tests on this checkout; Linux builds the Flatpak, runs the core tests and the app test on that build (through `flatpak build`, so the installed app stays); Windows builds (without replacing the desktop copy, new `-NoDesktopCopy`) and runs its test in the signed-in session. Host names come from an untracked `scripts/hosts.env` (`scripts/hosts.env.example`); one line per machine, logs in `.build/check/`. Shipped in #17.
+  - [x] Mac (#17)
+  - [x] Linux (#17)
+  - [x] Windows (#17)
+- [x] **Scripts run commands on the Linux and Windows machines through Master Control (mc-exec) instead of SSH** (asked 2026-11-26, developer tooling): `scripts/check.sh` copies the files with `mc-exec --put` and builds and tests through `mc-exec`; the machine names default to the Master Control names (`linux`, `windows`), still overridable in `scripts/hosts.env`. Shipped in #18.
+- [ ] **Move to one shared Rust core and the same egui window on all three systems, with the Mac version as the reference: everything shared where it can be, and what egui can't do on a platform done with that platform's own code for the same feature; each version built and tested on its own computer through Master Control.** *Requested 2026-11-27 · Mac, Linux, Windows.*
+  - *Planned 2026-11-28 (plan only, nothing built yet):* port the C++ core to Rust one part at a time, each checked against the C++ core on the same inputs: saved logins (same file and format), HTTP with ONVIF and Axis, the plane maths, Measure View and fine positioning, live video, the SSH tunnel. Then the Drafter's mockup for his approval, the egui window and live video on the Mac, then Linux, then Windows, and last the old C++, Qt and Win32 code goes. Settings and measured views move over at first launch. Each system decodes video with its own decoder. Open questions: live video in the portable Linux binary (the system's GStreamer when present is the recommendation), and whether a real camera is there for trying it.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] **The 2026-11-27 platform rules:** each system ships a self-contained installable variant and a portable binary (Mac: the `.app`; Linux: a Flatpak and one static binary; Windows: a zip with an install script that gets past SmartScreen and the missing signature, explained with its caveats, beside the `.exe` installer that installs to Program Files with an uninstaller `.exe` and an entry in installed apps, plus the portable `.exe`); the app follows the system's light or dark mode in each platform's own Finder, File Explorer or window-manager colours; and on top of the feature tests, a side-by-side check against the Mac with pictures of every window. *Requested 2026-11-27 · Mac, Linux, Windows.*
+  - *Planned 2026-11-28:* built with the egui app, after its Mac, Linux and Windows steps above: Mac `.app`; Linux Flatpak on the freedesktop runtime plus one static binary; Windows installer to Program Files with an uninstaller, the zip with its install script and the portable `.exe`, installed the same way as Herb's DM and Herb's Contacts Optimizer.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [x] **Security checks in `scripts/check.sh`: gitleaks on the history** (asked 2026-11-27, developer tooling, Mac): before the machines, the Mac runs `gitleaks detect` on the whole git history, failing on any finding, and prints a `security:` line (no cargo audit: the core is C++). No findings. Shipped in #20.
+- [ ] **Local crash reports: when the app crashes it saves a report (what happened, the version, the stack) in its own data folder on that machine, never sent anywhere, and shows it at the next start so the agent can read it.** *Requested 2026-11-27 · Mac, Linux, Windows.*
+  - *Planned 2026-11-28:* built in Rust after the Mac window, as code all his egui apps can share; a test build that crashes on purpose proves it.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Mac, Linux, Windows): **Hover text on every control.** What it is, what it does and its shortcut, for the route and vendor choices, every field, Connect, the Advanced triangle, Move, Return to Start, Stop, Web Interface, the plane and the meters. (§3, §7, §8, §10) From `macos/pending.md`, `linux/pending.md` and `windows/pending.md`.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Mac, Linux, Windows): **Screen readers for the instruments.** Mac: the position plane and the three travel meters are drawn views with no accessibility label, value or actions, so VoiceOver can't read the position or aim with them (§7 I3–I6). Linux: the status chip, readouts, plane and meters are painted widgets without an accessible name or value, so Orca can't read the position or aim (§7 I2–I7). Windows: field labels, captions, header, status chip, status message, readouts and footer are painted, not controls, so Narrator reads fields without labels and can't read the position; plane and meters have no name or value (§3, §7). From each `pending.md`.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Mac, Linux): **Feature tests of the app.** Mac: a test that drives the app's own commands against the mock camera and checks each feature's result, with results per feature in `parity/results/macos.md`; today only the snapshot hook exists and no script runs it or checks what it saved (§16 T4). Linux: extend `linux/scripts/test.sh` (which checks that the Flatpak connects to the mock camera over the Local route with ONVIF, moves and returns, by counting requests and saving a picture) to Axis, the SSH route through a throwaway `sshd`, and a check of the values the app shows (§16 T4–T5). From `macos/pending.md` and `linux/pending.md`.
+  - [ ] Mac
+  - [ ] Linux
+- [ ] 2026-11-28 (Mac): **Check the app itself, not only the core, before a release.** The core tests (§16 T2, T3) cover the core against the mock camera and a local `sshd`; nothing checks the app, so these are tried by hand: window, layout and closing while connected (§2 K1–K4); link configuration, checks, remembered settings and keyboard (§3 F1–F9); connect, Cancel, Disconnect and link lost (§4 L1–L5); SSH prompts as dialogs, the changed host key question and the cipher fallback (§5 S2–S4; the SSH test answers prompts in code and never changes a host key or forces the fallback); a real ONVIF and a real Axis camera (§6 V1–V5); instruments, aiming and double-click moves (§7 I1–I8); moves, Return to Start, Stop and queueing (§8 M1–M5); refresh, pause and pause after failures (§9 R1–R5); the browser and fallback dialog (§10 W1–W2); event buffer (§11 E1–E2), phosphor themes and light/dark (§12 A1–A3), menus, help and About (§13 H1–H3). From `macos/pending.md`.
+  - [ ] Mac
+- [ ] 2026-11-28 (Mac, Linux, Windows): **Test the saved-login dialogs and Manage Logins actions** (§17 P3, P6, P7): unlocking, the first-save choice, the Administrator Password, New, Edit, Delete and Lock; on Windows also how the Login menus look in light and dark on a real desktop. The platform's test script covers saving from the window, filling the fields from a saved login and the Manage Logins list (P4, P5); on the Mac the core test covers the vault (P1, P2). From each `pending.md`.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Linux, Windows): **Remember the window's size and position.** (§2 K2) From `linux/pending.md` and `windows/pending.md`.
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Linux, Windows): **Advanced behind a disclosure, closed at first.** (§3 F5) From `linux/pending.md` and `windows/pending.md`.
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Linux, Windows): **Return in a connection field moves to the next field,** and connects only from the camera password or the Connect button. (§3 F8) From `linux/pending.md` and `windows/pending.md`.
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Linux, Windows): **The event buffer keeps its place when you've scrolled up;** it jumps to the newest line today. (§11 E2) From `linux/pending.md` and `windows/pending.md`.
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-11-28 (Linux): **Run the core tests on the Linux machine.** `test-core.sh` (§16 T2) should run there (clang and libcurl's headers are installed; the `usleep` build error is fixed in #15); `test-ssh.sh` (T3) hasn't been run there yet. From `linux/pending.md`.
+  - [ ] Linux
+- [ ] 2026-11-28 (Linux): **Check spec sections 2–13 on Linux beyond connect, move and return with ONVIF on the Local route,** in particular the SSH route inside the Flatpak sandbox (§5), on X11 and on native Wayland (§14). From `linux/pending.md`.
+  - [ ] Linux
+- [ ] 2026-11-28 (Windows): **Core tests on Windows.** `test-core.sh` and `test-ssh.sh` run only where clang and libcurl are; the WinHTTP client and the Windows SSH tunnel have no automatic test. A PowerShell runner for `tests/core-smoke.c` and `tests/ssh-smoke.c` with MSVC, against the mock camera and Windows' own `sshd`. (§1 C5, §5, §16 T2–T3) From `windows/pending.md`.
+  - [ ] Windows
+- [ ] 2026-11-28 (Windows): **Key file with `~`.** The field takes a full path; check whether Windows' `ssh` expands `~\.ssh\…`, and expand it in the app if not. (§3 F3) From `windows/pending.md`.
+  - [ ] Windows
+- [ ] 2026-11-28 (Windows): **Quit in the ☰ menu** (Ctrl+Q), as on Linux; today only closing the window quits. (§2 K4, §13 H1) From `windows/pending.md`.
+  - [ ] Windows
+- [ ] 2026-11-28 (Windows): **Check the Windows app by hand before a release.** Nothing tests the Windows app or its core build: try everything in spec sections 2–13 on Windows 11 and on Windows 10 (for the OpenSSH 8.1 limits in §14). From `windows/pending.md`.
+  - [ ] Windows
+- [x] 2026-11-28 (Mac, Linux, Windows): **One set of trackers for every platform.** His request: SPECIFICATION.md as the spec, no pending.md; open port items moved into the trackers. In #22.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [ ] 2026-12-03 (Mac, Linux, Windows): **Translate the app with a language file: export the English one, translate its entries 1:1, import it back.** His words: "For all apps, add the ability to export the english language file and change 1:1 the text entries to the desired language so that any person or AI agent can translate the app to any other language and then import that language file into the app". Every text the app shows moves into one English language file, one entry per text (a fixed key and its English words); Settings gets Export English Language File… and Import Language File…, and an imported file joins the language list (an entry it leaves out shows in English). The file format, the checks on import and the commands are the ones planned for Herb's Download Manager (its `enhancements.md`, same date), so every app takes the same file.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-12-06 (Mac): **`scripts/mutants.sh`, as the other repos have** (*found in review*, the 2026-12-02 sweep and the 2026-12-06 drafts review: the setup standard runs mutation tests on core changes, and this repo has no script for it). Best done with the planned move to a Rust core, where `cargo mutants` applies; until then the C++ core has no mutation tool in the standard.
+  - [ ] Mac
+
+- [x] 2026-12-06 (Mac): **check.sh skips a machine marked down and records the owed check.** dunkelherzmann's rule, relayed by the Commander: when a machine stops answering, reroute and don't hold work for it. A machine marked down (0 in the agent queue's `crew-slots.json`, read by `slot.py down`) isn't run; its line reads "windows: skipped (down), owed", `slot.py owe` adds the commit to the queue's `owed-checks.md`, and the run passes if the machines that ran pass; a run where every machine asked for is down says "nothing ran". `scripts/check-down-test.mjs` covers both machines up, Windows down, Windows down with Linux failing, both down, and only Linux asked for and down.
+  - [x] Mac
+- [x] 2026-12-06 (Mac, Linux, Windows): **The app's words follow matching PTZ apps.** The renames approved from the terms table (`docs/terms.md`): LINKING and CLOSING → CONNECTING and DISCONNECTING, No camera link → Not connected, Current coordinates → Current position, Starting coordinates → Starting position (Return to Starting Position; the button stays Return to Start), Secure link configuration → Connection, Vendor → Camera type, Event buffer → Log. In #31.
+  - [x] Mac
+  - [x] Linux
+  - [x] Windows
+- [x] 2026-12-07: **README in the style of the other apps' pages.** dunkelherzmann: "adopt how they styled their pelican-down / README.md and adapt it to our repos so they show in a similar style". A centred header with the icon, badges, a release button, the window picture, a four-part feature table, shortcuts, downloads and builds per system, a Status box and a link back to all of Herb's apps; the facts stay this repo's own. (#35)
+- [x] 2026-12-07: **A link back to all of Herb's apps instead of the apps table.** dunkelherzmann: "add a "go back to homepage" or similar link instead of linking to all other apps in each repo and use the repo cards in my main page's readme instead". The README links to github.com/dunkelherzmann, where the table now lives. (#35)
+- [x] 2026-12-16 **Use com.dnklhrzmnn.PTZControl in place of personal identifiers.** Update the Mac bundle and test copy, Windows manifest and documentation.
