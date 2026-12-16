@@ -16,7 +16,7 @@ A box is ticked once the change has shipped. A request that covers several platf
   - [x] Linux (#10)
   - [x] Windows (#11)
 - [x] **Keep a specification and a plan per version:** `SPECIFICATION.md` describes every feature with its id, platforms, shortcut and hover text, and the builds per platform; `pending.md` (macOS), `windows/pending.md` and `linux/pending.md` list what each version still lacks or gets wrong, in build order. *Requested 2026-11-08.* Done in #5.
-- [x] **The title bar reads "PTZ Control",** on every platform: no "PTZ Coordinates Controller by my old name" subtitle or suffix. *Requested 2026-11-08.* Mac, Linux and Windows. Done in #8. Released in [1.0.49](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.49).
+- [x] **The title bar reads "PTZ Control",** on every platform: no "PTZ Coordinates Controller by dunkelherzmann" subtitle or suffix. *Requested 2026-11-08.* Mac, Linux and Windows. Done in #8. Released in [1.0.49](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.49).
   - [x] Mac
   - [x] Linux
   - [x] Windows
@@ -84,7 +84,7 @@ A box is ticked once the change has shipped. A request that covers several platf
   - [x] Windows (#17)
 - [x] **Scripts run commands on the Linux and Windows machines through Master Control (mc-exec) instead of SSH** (asked 2026-11-26, developer tooling): `scripts/check.sh` copies the files with `mc-exec --put` and builds and tests through `mc-exec`; the machine names default to the Master Control names (`linux`, `windows`), still overridable in `scripts/hosts.env`. Shipped in #18.
 - [ ] **Move to one shared Rust core and the same egui window on all three systems, with the Mac version as the reference: everything shared where it can be, and what egui can't do on a platform done with that platform's own code for the same feature; each version built and tested on its own computer through Master Control.** *Requested 2026-11-27 · Mac, Linux, Windows.*
-  - *Planned 2026-11-28 (plan only, nothing built yet):* port the C++ core to Rust one part at a time, each checked against the C++ core on the same inputs: saved logins (same file and format), HTTP with ONVIF and Axis, the plane maths, Measure View and fine positioning, live video, the SSH tunnel. Then the Drafter's mockup for his approval, the egui window and live video on the Mac, then Linux, then Windows, and last the old C++, Qt and Win32 code goes. Settings and measured views move over at first launch. Each system decodes video with its own decoder. Open questions: live video in the portable Linux binary (the system's GStreamer when present is the recommendation), and whether a real camera is there for trying it.
+  - *Planned 2026-11-28 (plan only, nothing built yet):* port the C++ core to Rust one part at a time, each checked against the C++ core on the same inputs: saved logins (same file and format), HTTP with ONVIF and Axis, the plane maths, Measure View and fine positioning, live video, the SSH tunnel. Then the Drafter's mockup for my approval, the egui window and live video on the Mac, then Linux, then Windows, and last the old C++, Qt and Win32 code goes. Settings and measured views move over at first launch. Each system decodes video with its own decoder. Open questions: live video in the portable Linux binary (the system's GStreamer when present is the recommendation), and whether a real camera is there for trying it.
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
@@ -95,7 +95,7 @@ A box is ticked once the change has shipped. A request that covers several platf
   - [ ] Windows
 - [x] **Security checks in `scripts/check.sh`: gitleaks on the history** (asked 2026-11-27, developer tooling, Mac): before the machines, the Mac runs `gitleaks detect` on the whole git history, failing on any finding, and prints a `security:` line (no cargo audit: the core is C++). No findings. Shipped in #20.
 - [ ] **Local crash reports: when the app crashes it saves a report (what happened, the version, the stack) in its own data folder on that machine, never sent anywhere, and shows it at the next start so the agent can read it.** *Requested 2026-11-27 · Mac, Linux, Windows.*
-  - *Planned 2026-11-28:* built in Rust after the Mac window, as code all his egui apps can share; a test build that crashes on purpose proves it.
+  - *Planned 2026-11-28:* built in Rust after the Mac window, as code all my egui apps can share; a test build that crashes on purpose proves it.
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
@@ -140,23 +140,23 @@ A box is ticked once the change has shipped. A request that covers several platf
   - [ ] Windows
 - [ ] 2026-11-28 (Windows): **Check the Windows app by hand before a release.** Nothing tests the Windows app or its core build: try everything in spec sections 2–13 on Windows 11 and on Windows 10 (for the OpenSSH 8.1 limits in §14). From `windows/pending.md`.
   - [ ] Windows
-- [x] 2026-11-28 (Mac, Linux, Windows): **One set of trackers for every platform.** His request: SPECIFICATION.md as the spec, no pending.md; open port items moved into the trackers. In #22.
+- [x] 2026-11-28 (Mac, Linux, Windows): **One set of trackers for every platform.** Use SPECIFICATION.md as the spec, no pending.md; open port items moved into the trackers. In #22.
   - [x] Mac
   - [x] Linux
   - [x] Windows
-- [ ] 2026-12-03 (Mac, Linux, Windows): **Translate the app with a language file: export the English one, translate its entries 1:1, import it back.** His words: "For all apps, add the ability to export the english language file and change 1:1 the text entries to the desired language so that any person or AI agent can translate the app to any other language and then import that language file into the app". Every text the app shows moves into one English language file, one entry per text (a fixed key and its English words); Settings gets Export English Language File… and Import Language File…, and an imported file joins the language list (an entry it leaves out shows in English). The file format, the checks on import and the commands are the ones planned for Herb's Download Manager (its `enhancements.md`, same date), so every app takes the same file.
+- [ ] 2026-12-03 (Mac, Linux, Windows): **Translate the app with a language file: export the English one, translate its entries 1:1, import it back.** "For all apps, add the ability to export the english language file and change 1:1 the text entries to the desired language so that any person or AI agent can translate the app to any other language and then import that language file into the app". Every text the app shows moves into one English language file, one entry per text (a fixed key and its English words); Settings gets Export English Language File… and Import Language File…, and an imported file joins the language list (an entry it leaves out shows in English). The file format, the checks on import and the commands are the ones planned for Herb's Download Manager (its `enhancements.md`, same date), so every app takes the same file.
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
 - [ ] 2026-12-06 (Mac): **`scripts/mutants.sh`, as the other repos have** (*found in review*, the 2026-12-02 sweep and the 2026-12-06 drafts review: the setup standard runs mutation tests on core changes, and this repo has no script for it). Best done with the planned move to a Rust core, where `cargo mutants` applies; until then the C++ core has no mutation tool in the standard.
   - [ ] Mac
 
-- [x] 2026-12-06 (Mac): **check.sh skips a machine marked down and records the owed check.** dunkelherzmann's rule, relayed by the Commander: when a machine stops answering, reroute and don't hold work for it. A machine marked down (0 in the agent queue's `crew-slots.json`, read by `slot.py down`) isn't run; its line reads "windows: skipped (down), owed", `slot.py owe` adds the commit to the queue's `owed-checks.md`, and the run passes if the machines that ran pass; a run where every machine asked for is down says "nothing ran". `scripts/check-down-test.mjs` covers both machines up, Windows down, Windows down with Linux failing, both down, and only Linux asked for and down.
+- [x] 2026-12-06 (Mac): **check.sh skips a machine marked down and records the owed check.** When a machine stops answering, reroute and don't hold work for it. A machine marked down (0 in the agent queue's `crew-slots.json`, read by `slot.py down`) isn't run; its line reads "windows: skipped (down), owed", `slot.py owe` adds the commit to the queue's `owed-checks.md`, and the run passes if the machines that ran pass; a run where every machine asked for is down says "nothing ran". `scripts/check-down-test.mjs` covers both machines up, Windows down, Windows down with Linux failing, both down, and only Linux asked for and down.
   - [x] Mac
 - [x] 2026-12-06 (Mac, Linux, Windows): **The app's words follow matching PTZ apps.** The renames approved from the terms table (`docs/terms.md`): LINKING and CLOSING → CONNECTING and DISCONNECTING, No camera link → Not connected, Current coordinates → Current position, Starting coordinates → Starting position (Return to Starting Position; the button stays Return to Start), Secure link configuration → Connection, Vendor → Camera type, Event buffer → Log. In #31.
   - [x] Mac
   - [x] Linux
   - [x] Windows
-- [x] 2026-12-07: **README in the style of the other apps' pages.** dunkelherzmann: "adopt how they styled their pelican-down / README.md and adapt it to our repos so they show in a similar style". A centred header with the icon, badges, a release button, the window picture, a four-part feature table, shortcuts, downloads and builds per system, a Status box and a link back to all of Herb's apps; the facts stay this repo's own. (#35)
-- [x] 2026-12-07: **A link back to all of Herb's apps instead of the apps table.** dunkelherzmann: "add a "go back to homepage" or similar link instead of linking to all other apps in each repo and use the repo cards in my main page's readme instead". The README links to github.com/dunkelherzmann, where the table now lives. (#35)
+- [x] 2026-12-07: **README in the style of the other apps' pages.** "adopt how they styled their pelican-down / README.md and adapt it to our repos so they show in a similar style". A centred header with the icon, badges, a release button, the window picture, a four-part feature table, shortcuts, downloads and builds per system, a Status box and a link back to all of Herb's apps; the facts stay this repo's own. (#35)
+- [x] 2026-12-07: **A link back to all of Herb's apps instead of the apps table.** "add a "go back to homepage" or similar link instead of linking to all other apps in each repo and use the repo cards in my main page's readme instead". The README links to github.com/dunkelherzmann, where the table now lives. (#35)
 - [x] 2026-12-16 **Use com.dnklhrzmnn.PTZControl in place of personal identifiers.** Update the Mac bundle and test copy, Windows manifest and documentation.

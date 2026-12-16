@@ -170,7 +170,7 @@ def finite_number(value):
 
 parser = argparse.ArgumentParser(
     prog="ptz-control.sh",
-    description="PTZ Coordinates Controller by my old name",
+    description="PTZ Coordinates Controller by dunkelherzmann",
     epilog=(
         "Missing dependencies are checked on startup and installed only after approval. "
         "Manual setup: ~/ptz-control.sh --install. Password: PTZ_PASSWORD environment variable "
@@ -422,7 +422,7 @@ LOGO = (
 
 
 def welcome():
-    title = "PTZ Coordinates Controller by my old name"
+    title = "PTZ Coordinates Controller by dunkelherzmann"
     border = "+" + "-" * (len(title) + 4) + "+"
     print(f"\n{border}\n|  {title}  |\n{border}")
     for index, line in enumerate(LOGO):
@@ -1217,7 +1217,7 @@ class TerminalUI:
             return None
         self.screen.border()
         self.put(0, 3, " PTZ // FIELD OPERATIONS ", self.style(1, True))
-        self.put(1, 3, "PTZ Coordinates Controller by my old name", self.style(1, True))
+        self.put(1, 3, "PTZ Coordinates Controller by dunkelherzmann", self.style(1, True))
         self.put(2, 3, "LINK / POSITION / OPTICS" + " " * max(1, width - 53)
                  + "ABSOLUTE CONTROL", self.style(6))
         if compact:

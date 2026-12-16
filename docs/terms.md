@@ -1,13 +1,13 @@
 # Terms
 
-His rule (`owner-preferences`, product.md, 2026-12-06): every label, setting, message and help term uses the name
+My rule (`owner-preferences`, product.md, 2026-12-06): every label, setting, message and help term uses the name
 the apps that do the same job use, or the industry standard where they differ. No coined words. This table checks the
 words the Mac window shows (`macos/Sources/PTZControl/`, the reference; Linux and Windows follow it) against those apps
 and against ONVIF and VAPIX, the two camera interfaces the app speaks. The app is English only.
 
-"Keep" means the word already matches, or no source has a better one. "Change" was approved by the Commander in
-dunkelherzmann's name on 2026-12-06 and is in the app.
-His own names stay: Main Menu, Keep on Top, and the words of his requests in `enhancements.md` (Login vaults, saved
+"Keep" means the word already matches, or no source has a better one. "Change" was approved by the Commander on
+my behalf on 2026-12-06 and is in the app.
+My own names stay: Main Menu, Keep on Top, and the words of my requests in `enhancements.md` (Login vaults, saved
 logins, Administrator Password, Name, the grid, the live view, the camera's picture).
 
 ## Sources (all read 2026-12-06)
@@ -33,7 +33,7 @@ a second, separate run.
 
 | Our word | Where | What the sources say | Verdict |
 |---|---|---|---|
-| Secure link configuration | the left panel's heading | PA a Register Camera screen under Settings; VM Input Settings, PTZ tab; OB a Settings dialog, Cameras tab; no source says link | **change** (approved) to Connection: the heading came from dunkelherzmann's first draft (`legacy/ptz-control.sh`), and no source says link |
+| Secure link configuration | the left panel's heading | PA a Register Camera screen under Settings; VM Input Settings, PTZ tab; OB a Settings dialog, Cameras tab; no source says link | **change** (approved) to Connection: the heading came from my first draft (`legacy/ptz-control.sh`), and no source says link |
 | Route: Local, SSH Host | link panel | no source routes through SSH | keep |
 | Vendor: Bosch/Milesight, Axis | link panel | VM Device Type; PA Type; ON and VX are the interface names | **change** (approved) to Camera type: PA and VM both say type; the note under it keeps naming the interface (ONVIF or VAPIX) |
 | Address, HTTP port, HTTPS port, Username, Password | camera fields | PA IP Address, Port No, Login, Password; VM Web Address or IP Address | keep: Address also takes a host name |
@@ -70,10 +70,10 @@ a second, separate run.
 
 | Our word | Where | What the sources say | Verdict |
 |---|---|---|---|
-| Camera picture, PICTURE, NO PICTURE, TAKING A PICTURE… | plane caption, plates | PA camera image, still image, Capture; AX Live View | keep: dunkelherzmann's requests say the camera's picture |
+| Camera picture, PICTURE, NO PICTURE, TAKING A PICTURE… | plane caption, plates | PA camera image, still image, Capture; AX Live View | keep: My requests say the camera's picture |
 | Live view, LIVE | plate, log | AX Live View | keep |
 | Refresh Picture | Camera menu, ⟳ | PA Capture for a still; no source restarts video | keep |
-| Show Grid | View menu, grid button | no source; his request says show or hide the grid | keep |
+| Show Grid | View menu, grid button | no source; my request says show or hide the grid | keep |
 | Measure View | Camera menu | PA Calibration, for a different job | keep: no source measures the view |
 | Open Camera Web Interface, Web Interface | Camera menu, button | no source read | keep |
 
@@ -81,7 +81,7 @@ a second, separate run.
 
 | Our word | Where | What the sources say | Verdict |
 |---|---|---|---|
-| Event buffer // session | the log pane's caption | no source read names a log pane | **change** (approved) to Log: from dunkelherzmann's first draft, and no source uses event buffer |
+| Event buffer // session | the log pane's caption | no source read names a log pane | **change** (approved) to Log: from my first draft, and no source uses event buffer |
 | Phosphor: System, Green, Amber, Blue Phosphor, Mono | View menu | no source | keep |
 | Login, Type a login, Save login, Manage Logins…, Unlock Saved Logins…, Lock, Store as Plain Text… | login menus, Manage Logins | PA Login, Password | keep |
 | About, Hide, Hide Others, Show All, Quit, Undo, Redo, Cut, Copy, Paste, Select All, Minimize, Zoom, Close | ☰ menus | macOS standard menus | keep |

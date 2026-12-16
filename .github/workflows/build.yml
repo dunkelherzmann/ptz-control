@@ -1,5 +1,5 @@
 # Builds and tests every version on GitHub's own runners for each pull request and push to main.
-# Release builds are still made and installed on dunkelherzmann's own Mac, Linux and Windows machines.
+# Release builds are still made and installed on my own Mac, Linux and Windows machines.
 name: Build
 on:
   pull_request:

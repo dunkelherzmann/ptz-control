@@ -14,11 +14,11 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName", "my old name"
+            VALUE "CompanyName", "dunkelherzmann"
             VALUE "FileDescription", "PTZ Control"
             VALUE "FileVersion", PTZ_VERSION
             VALUE "InternalName", "PTZControl"
-            VALUE "LegalCopyright", "PTZ Coordinates Controller by my old name"
+            VALUE "LegalCopyright", "PTZ Coordinates Controller by dunkelherzmann"
             VALUE "OriginalFilename", "PTZControl.exe"
             VALUE "ProductName", "PTZ Control"
             VALUE "ProductVersion", PTZ_VERSION

@@ -41,7 +41,7 @@ if [ "${1:-}" = "-w" ]; then
     shift
 fi
 MACHINES="${*:-mac linux windows}"
-# A machine marked down (`slot.py down`, from the agent queue's crew-slots.json: dunkelherzmann's rule, when a machine stops
+# A machine marked down (`slot.py down`, from the agent queue's crew-slots.json: when a machine stops
 # answering, reroute and don't hold work for it) isn't run: its line reads "<machine>: skipped (down), owed", and
 # `slot.py owe` adds this commit to the queue's owed-checks.md, to run once it answers. Without slot.py all run.
 SLOT="$HOME/.agents/library/owner-preferences/scripts/slot.py"
