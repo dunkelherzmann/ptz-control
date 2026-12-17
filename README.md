@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://github.com/dunkelherzmann/ptz-control/releases/latest"><img alt="Get the latest release" src="https://img.shields.io/badge/Get%20the%20latest%20release-1f6feb?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
   <br>
-  <sub>Release 1.0.81 (Mac only) is older than the app pictured below; build from source for the newest.</sub>
+  <sub>For macOS, Linux and Windows.</sub>
 </p>
 
 <p align="center">
@@ -132,8 +132,9 @@ How each part works is in [SPECIFICATION.md](SPECIFICATION.md).
 
 ## Downloads
 
-The [Releases](https://github.com/dunkelherzmann/ptz-control/releases/latest) page has the Mac app. It isn't signed by Apple, so macOS asks once before
-opening it, as described below. Linux and Windows are [built from source](#build-from-source) for now.
+The [latest release](https://github.com/dunkelherzmann/ptz-control/releases/latest) has the Mac app, the Windows app and
+the Linux Flatpak, with `SHA256SUMS.txt` to check them. None of them is signed, so macOS and Windows ask once before
+opening them, as described below. Releases before 1.0.157 were retired ([docs/releases-retired.md](docs/releases-retired.md)).
 
 ### macOS
 
@@ -146,6 +147,23 @@ xattr -dr com.apple.quarantine "/Applications/PTZ Control.app"
 
 Or try to open the app once, then click **Open Anyway** in System Settings ▸ Privacy & Security. On macOS 15 and
 later, Control-click ▸ Open doesn't get past the warning. Only allow copies downloaded from this repository's Releases.
+
+### Windows
+
+For Windows 10 and 11 (x64). Unzip `PTZ-Control-<version>-Windows-x64.zip` and run `PTZControl.exe`; there's no
+installer. It isn't signed, so SmartScreen warns on first run: choose **More info ▸ Run anyway**.
+
+### Linux
+
+`PTZ-Control-<version>-x86_64.flatpak` runs on any distribution with Flatpak (`sudo apt install flatpak` on Ubuntu
+and Debian):
+
+```text
+flatpak install --user PTZ-Control-<version>-x86_64.flatpak
+flatpak run org.ptzcontrol.app
+```
+
+The first install also downloads the KDE runtime from Flathub.
 
 ## Build from source
 
@@ -275,8 +293,7 @@ Versions are `major.minor.patch`. [`VERSION`](VERSION) holds the major and minor
 >   Measure View and saved logins, on all three systems; the Mac app is the reference.
 > - **Partly there:** on Linux and Windows the window's size isn't remembered and Advanced is always open; Linux takes
 >   light or dark once, at launch; Windows 10's own SSH client can't show password dialogs.
-> - **Not yet:** prebuilt Linux and Windows files on the Releases page, hover text on every control, screen-reader
->   support for the instruments, and language files.
+> - **Not yet:** hover text on every control, screen-reader support for the instruments, and language files.
 
 PTZ Control is a testing app, shared publicly so others can benefit from it. It is provided as is: no support is
 promised or given. What has been reported and what's done is tracked in the open: [bugs.md](bugs.md) and

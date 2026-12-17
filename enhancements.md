@@ -166,3 +166,6 @@ A box is ticked once the change has shipped. A request that covers several platf
   - [ ] Mac
   - [ ] Linux
   - [ ] Windows
+- [x] 2026-12-17: **Retire the old releases carrying my name; publish the latest version under the new naming convention.** 1.0.157 ships the Mac, Linux and Windows files built from one commit, with `com.dnklhrzmnn.PTZControl` on the Mac and Windows; the nine older releases are deleted and listed in `docs/releases-retired.md`, and the README links to the latest release.
+- [ ] 2026-12-17 (Linux): **Flatpak ID to com.dnklhrzmnn.ptzcontrol with a ~/.var/app data move.** The Flatpak keeps `org.ptzcontrol.app` for 1.0.157; with the new ID the app moves its settings and saved logins from `~/.var/app/org.ptzcontrol.app` on first start.
+  - [ ] Linux
