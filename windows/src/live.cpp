@@ -174,6 +174,8 @@ private:
                 area.Area.cx > 0 && area.Area.cy > 0) {
                 crop_x_ = static_cast<UINT32>(std::max<LONG>(0, area.OffsetX.value)) & ~1u;
                 crop_y_ = static_cast<UINT32>(std::max<LONG>(0, area.OffsetY.value)) & ~1u;
+                if (crop_x_ >= w) crop_x_ = 0;  // an offset past the frame would wrap the widths below
+                if (crop_y_ >= h) crop_y_ = 0;
                 crop_w_ = std::min<UINT32>(static_cast<UINT32>(area.Area.cx), w - crop_x_);
                 crop_h_ = std::min<UINT32>(static_cast<UINT32>(area.Area.cy), h - crop_y_);
             } else {

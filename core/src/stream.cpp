@@ -322,6 +322,7 @@ struct RtspStream::Impl {
         ioctlsocket(s, FIONBIO, &nonblocking);
         bool started = ::connect(s, address, length) == 0 || WSAGetLastError() == WSAEWOULDBLOCK;
 #else
+        if (s >= FD_SETSIZE) return false;  // FD_SET would write past the set
         int flags = fcntl(s, F_GETFL, 0);
         fcntl(s, F_SETFL, flags | O_NONBLOCK);
         bool started = ::connect(s, address, static_cast<socklen_t>(length)) == 0 || errno == EINPROGRESS;

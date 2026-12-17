@@ -190,7 +190,10 @@ Picture grey_picture(Camera &camera, const GreyDecoder &grey, int width = 320) {
     auto size = picture_size(bytes);
     if (!size || size->first <= 0 || size->second <= 0) throw Error("The camera's picture could not be read");
     Picture p;
-    p.width = width, p.height = std::max(8, static_cast<int>(std::lround(double(width) * size->second / size->first)));
+    // The height follows the camera's proportions, capped at four times the width: a header claiming a picture
+    // billions of pixels tall must not make the host decode into gigabytes.
+    double height = double(width) * size->second / size->first;
+    p.width = width, p.height = static_cast<int>(std::lround(std::clamp(height, 8.0, 4.0 * width)));
     p.pixels.resize(static_cast<size_t>(p.width) * p.height);
     if (!grey(bytes, p.pixels.data(), p.width, p.height)) throw Error("The camera's picture could not be read");
     return p;
