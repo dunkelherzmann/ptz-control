@@ -1,7 +1,7 @@
 # Retired releases
 
-On 2026-12-17 I retired every release before 1.0.157. Their files and the sources they were built from carried my real
-name or the old app ID, so I deleted them from GitHub once [v1.0.157](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.157)
+On 2026-12-18 I retired every release before 1.0.164. Their files and the sources they were built from carried my real
+name or the old app ID, so I deleted them from GitHub once [v1.0.164](https://github.com/dunkelherzmann/ptz-control/releases/tag/v1.0.164)
 was published and checked. That release has the Mac, Linux and Windows downloads; the newest one is always under
 [Releases](https://github.com/dunkelherzmann/ptz-control/releases/latest). The tags went with them; every tagged
 commit is still in `main`'s history.

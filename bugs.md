@@ -46,7 +46,7 @@ Items marked *found in testing* were found while testing other work, not reporte
   - [x] Windows
 - [x] 2026-11-30: **There was no `CLAUDE.md`**, so every session had to work out the layout and the test commands again. *Found in testing*. #25
 - [ ] 2026-12-07: **The README's window picture cuts the log's top line in half.** The picture comes from the measured-view run of `macos/scripts/test.sh`, where the log is scrolled to its end; a retake with the top line whole (or a taller window) fixes it. *Found by the Designer, README round 2*. #35
-- [x] 2026-12-17 (Mac, Linux, Windows): **Three unbounded spots the security review found before 1.0.157.** A camera picture whose header claimed an enormous height made the core reserve gigabytes; `connect_within` could write past `select`'s set with 1024 or more descriptors open; on Windows a video display offset past the frame wrapped the crop size. Each now has a bound. *Found in the security review*.
+- [x] 2026-12-17 (Mac, Linux, Windows): **Three unbounded spots the security review found before 1.0.164.** A camera picture whose header claimed an enormous height made the core reserve gigabytes; `connect_within` could write past `select`'s set with 1024 or more descriptors open; on Windows a video display offset past the frame wrapped the crop size. Each now has a bound. *Found in the security review*.
   - [x] Mac
   - [x] Linux
   - [x] Windows
