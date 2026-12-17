@@ -161,3 +161,8 @@ A box is ticked once the change has shipped. A request that covers several platf
 - [x] 2026-12-07: **A link back to all of Herb's apps instead of the apps table.** "add a "go back to homepage" or similar link instead of linking to all other apps in each repo and use the repo cards in my main page's readme instead". The README links to github.com/dunkelherzmann, where the table now lives. (#35)
 - [x] 2026-12-16 **Use com.dnklhrzmnn.PTZControl in place of personal identifiers.** Update the Mac bundle and test copy, Windows manifest and documentation.
 - [x] 2026-12-17: **Write in my voice.** Use first person in trackers and other text I write. Use `dunkelherzmann` for the license and the company and copyright fields in the Windows executable.
+
+- [ ] 2026-12-17 **Update itself from GitHub.** "make immich2 capable of checking for updates on my github profile and to update itself using the latest newest release available on my github", then "in fact, this request applies to all of our apps". Immich² first, then this app, with the wording and steps of Herb's Download Manager's Check for Updates.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
