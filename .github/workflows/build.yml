@@ -53,3 +53,26 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - run: powershell -ExecutionPolicy Bypass -File windows\scripts\build.ps1
+      - name: Test upgrade over a browser download
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
+          $folder = Join-Path $env:LOCALAPPDATA 'Programs\PTZ Control'
+          New-Item -ItemType Directory -Path $folder -Force | Out-Null
+          $exe = Join-Path $folder PTZControl.exe
+          Set-Content $exe old
+          Set-Content $exe -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
+          if (!(Get-Item $exe -Stream Zone.Identifier)) { throw 'Fixture has no internet mark' }
+          $name = 'PTZ-Control-1.2.3-Windows-x64.zip'
+          $fixtureZip = Join-Path $env:LOCALAPPDATA $name
+          Compress-Archive dist\PTZControl.exe $fixtureZip
+          $sum = (Get-FileHash $fixtureZip).Hash
+          function Invoke-WebRequest([switch]$UseBasicParsing, $Uri, $OutFile) {
+              if ($Uri -like '*/SHA256SUMS.txt') { Set-Content $OutFile "$sum  $name" }
+              elseif ($Uri -like "*/$name") { Copy-Item $fixtureZip $OutFile }
+              else { throw "Unexpected URL $Uri" }
+          }
+          & .\windows\install-windows.ps1
+          if ((Get-FileHash $exe).Hash -ne (Get-FileHash dist\PTZControl.exe).Hash) { throw 'Upgrade failed' }
+          if (Get-Item $exe -Stream Zone.Identifier -ErrorAction SilentlyContinue) { throw 'Internet mark survived' }

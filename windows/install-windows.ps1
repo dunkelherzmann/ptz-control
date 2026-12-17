@@ -61,7 +61,6 @@ function Install-PTZControl {
         try {
             [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.GetEntry('PTZControl.exe'), $new)
         } finally { $archive.Dispose() }
-        Unblock-File -LiteralPath $new
         $running = @(Get-Process -Name PTZControl -ErrorAction SilentlyContinue | Where-Object {
             $_.SessionId -eq (Get-Process -Id $PID).SessionId -and $_.Path -eq $exe
         })
@@ -75,6 +74,8 @@ function Install-PTZControl {
         } else {
             [IO.File]::Move($new, $exe)
         }
+        # Replace can preserve the previous Zone.Identifier stream.
+        Unblock-File -LiteralPath $exe
         Write-Host "Installed $exe"
         if ($running.Count) {
             Start-Process explorer.exe -ArgumentList ('"' + $exe + '"')
