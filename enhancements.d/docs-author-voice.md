@@ -1,1 +1,0 @@
-- [x] 2026-12-17: **Write in my voice.** Use first person in trackers and other text I write. Use `dunkelherzmann` for the license and the company and copyright fields in the Windows executable.
