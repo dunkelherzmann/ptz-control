@@ -353,7 +353,12 @@ Each version is built on its own kind of machine. Nothing is cross-compiled.
   the desktop entry, the AppStream metadata and the licence notices; Qt, GStreamer, libcurl, OpenSSL and OpenSSH come from the
   runtime. The sandbox gets the network, X11 and Wayland, the GPU, `~/.ssh` and the ssh-agent socket. `--install`
   also installs it for the current user.
-- **B4 Releases** carry the macOS zip, the Windows zip and the Linux Flatpak.
+- **B4 Releases** carry the macOS zip, the Windows zip, the Linux Flatpak and `SHA256SUMS.txt`.
+  On publication the release workflow attaches `install-macos.sh`, `install-windows.ps1` and `install-linux.sh`.
+  Each installs the latest or a specified version after verifying its SHA-256 checksum. Updates keep settings
+  and request a restart if the app was open. The Mac script uses Applications or the user's Applications folder.
+  Windows updates an existing Program Files copy or installs under the user's local Programs folder.
+  Linux installs the Flatpak per user and waits for the window to close if the desktop blocks automatic close.
 - **B5 Versions** are `major.minor.patch`: `VERSION` holds major.minor, and the patch is the number of commits since
   `VERSION` last changed. `scripts/version.sh` prints it and, with `--header`, writes `core/include/ptz_version.h`
   (not tracked); `windows\scripts\build.ps1` does the same in PowerShell.

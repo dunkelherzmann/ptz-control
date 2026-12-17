@@ -130,6 +130,39 @@ How each part works is in [SPECIFICATION.md](SPECIFICATION.md).
 | ⌥⌘1–5 | Phosphor: System, Green, Amber, Blue, Mono |
 | ⌘? (F1 on Linux and Windows) | Coordinate Help |
 
+## Install
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://github.com/dunkelherzmann/ptz-control/releases/latest/download/install-windows.ps1 | iex
+```
+
+**macOS** (Terminal)
+
+```sh
+curl -fsSL https://github.com/dunkelherzmann/ptz-control/releases/latest/download/install-macos.sh | sh
+```
+
+**Linux** (x86_64 with Flatpak)
+
+```sh
+curl -fsSL https://github.com/dunkelherzmann/ptz-control/releases/latest/download/install-linux.sh | sh
+```
+
+These commands run a script from the latest release. You can also read and save the
+[Windows](windows/install-windows.ps1), [Mac](macos/install-macos.sh) or [Linux](linux/install-linux.sh)
+script first. For a particular release, run the saved script with `-Version 1.0.157` on Windows
+or `--version 1.0.157` on Mac and Linux. Replace the number with the version you want.
+
+Each script checks the download against `SHA256SUMS.txt` before replacing the app. It keeps your cameras
+and settings and reopens the app if it was running. On Wayland you may need to close the window yourself.
+
+- Windows installs to `%LOCALAPPDATA%\Programs\PTZ Control`. An existing Program Files copy needs administrator
+  approval to update. Smart App Control blocks unsigned apps, so the script stops if it is on.
+- macOS installs to `/Applications` or your own `~/Applications` and removes the quarantine flag.
+- Linux installs the Flatpak for your account. The first install may also download the KDE runtime.
+
 ## Downloads
 
 The [latest release](https://github.com/dunkelherzmann/ptz-control/releases/latest) has the Mac app, the Windows app and
@@ -150,8 +183,7 @@ later, Control-click ▸ Open doesn't get past the warning. Only allow copies do
 
 ### Windows
 
-For Windows 10 and 11 (x64). Unzip `PTZ-Control-<version>-Windows-x64.zip` and run `PTZControl.exe`; there's no
-installer. It isn't signed, so SmartScreen warns on first run: choose **More info ▸ Run anyway**.
+For Windows 10 and 11 (x64). Unzip `PTZ-Control-<version>-Windows-x64.zip` and run `PTZControl.exe`. It isn't signed, so SmartScreen warns on first run: choose **More info ▸ Run anyway**.
 
 ### Linux
 

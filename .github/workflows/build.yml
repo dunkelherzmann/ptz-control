@@ -2,6 +2,8 @@
 # Release builds are still made and installed on my own Mac, Linux and Windows machines.
 name: Build
 on:
+  release:
+    types: [published]
   pull_request:
   push:
     branches: [main]
@@ -9,7 +11,23 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  installers:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: shellcheck -s sh macos/install-macos.sh linux/install-linux.sh
+      - name: Attach installers to this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" windows/install-windows.ps1 macos/install-macos.sh linux/install-linux.sh
   macos:
+    if: github.event_name != 'release'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +35,7 @@ jobs:
       - run: macos/scripts/build.sh
       - run: scripts/test-core.sh
   linux:
+    if: github.event_name != 'release'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +47,7 @@ jobs:
       - run: sh scripts/version.sh --header
       - run: cmake -S linux -B .build/linux && cmake --build .build/linux -j
   windows:
+    if: github.event_name != 'release'
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
