@@ -152,8 +152,8 @@ curl -fsSL https://github.com/dunkelherzmann/ptz-control/releases/latest/downloa
 
 These commands run a script from the latest release. You can also read and save the
 [Windows](windows/install-windows.ps1), [Mac](macos/install-macos.sh) or [Linux](linux/install-linux.sh)
-script first. For a particular release, run the saved script with `-Version 1.0.164` on Windows
-or `--version 1.0.164` on Mac and Linux. Replace the number with the version you want.
+script first. For a particular release, run the saved script with `-Version 1.1.0` on Windows
+or `--version 1.1.0` on Mac and Linux. Replace the number with the version you want.
 
 Each script checks the download against `SHA256SUMS.txt` before replacing the app. It keeps your cameras
 and settings and reopens the app if it was running. On Wayland you may need to close the window yourself.
@@ -167,7 +167,7 @@ and settings and reopens the app if it was running. On Wayland you may need to c
 
 The [latest release](https://github.com/dunkelherzmann/ptz-control/releases/latest) has the Mac app, the Windows app and
 the Linux Flatpak, with `SHA256SUMS.txt` to check them. None of them is signed, so macOS and Windows ask once before
-opening them, as described below. Releases before 1.0.164 were retired ([docs/releases-retired.md](docs/releases-retired.md)).
+opening them, as described below. Releases before 1.1.0 were retired ([docs/releases-retired.md](docs/releases-retired.md)).
 
 ### macOS
 

@@ -7,7 +7,7 @@ install_ptz() {
     base=https://github.com/dunkelherzmann/ptz-control/releases
     version=
     if [ "$#" -gt 0 ]; then
-        [ "$#" = 2 ] && [ "$1" = --version ] || fail "Usage: sh $0 [--version 1.0.157]"
+        if [ "$#" != 2 ] || [ "$1" != --version ]; then fail "Usage: sh $0 [--version 1.1.0]"; fi
         version=${2#v}
         case $version in *[!0-9.]*|'') fail "Invalid version" ;; esac
         printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || fail "Invalid version"

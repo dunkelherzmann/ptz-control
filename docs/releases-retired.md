@@ -6,6 +6,15 @@ was published and checked. That release has the Mac, Linux and Windows downloads
 [Releases](https://github.com/dunkelherzmann/ptz-control/releases/latest). The tags went with them; every tagged
 commit is still in `main`'s history.
 
+Later the same day I recreated the GitHub repository from a cleaned `main`, which also removed v1.0.164. Its files are
+the ones below; the first 1.1 release, from the same code, replaces it.
+
+## v1.0.164
+
+- `PTZ-Control-1.0.164-macOS.zip` (1.1 MB, 1,145,576 bytes)
+- `PTZ-Control-1.0.164-Windows-x64.zip` (670 KB, 686,406 bytes)
+- `PTZ-Control-1.0.164-x86_64.flatpak` (764 KB, 782,120 bytes)
+
 ## v1.0.81
 
 - `PTZ-Control-1.0.81-macOS.zip` (937 KB, 959,863 bytes)
