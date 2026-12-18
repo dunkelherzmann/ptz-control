@@ -50,3 +50,9 @@ Items marked *found in testing* were found while testing other work, not reporte
   - [x] Mac
   - [x] Linux
   - [x] Windows
+- [ ] 2026-12-18 (Mac, Linux, Windows): **The release's installers job fails shellcheck.** SC2015 (`A && B || C` is not if-then-else) fires on line 10 of both shell installers, `macos/install-macos.sh` and `linux/install-linux.sh`, so the job stopped and the 1.0.164 installers were attached to the release by hand. *Found in the 1.0.164 release*.
+  - [ ] Mac
+  - [ ] Linux
+  - [ ] Windows
+- [ ] 2026-12-18 (Windows): **The Windows test of the double-click move to the centre is flaky.** It fails now and then and passes when run again, with no change to the code. *Found in the 1.0.164 release checks*.
+  - [ ] Windows
